@@ -9,18 +9,18 @@ importers:
   .:
     dependencies:
       '@apidevtools/json-schema-ref-parser':
-        specifier: ^16.0.8
-        version: 16.0.8(@types/json-schema@7.0.15)
+        specifier: ^16.1.1
+        version: 16.1.1(@types/json-schema@7.0.15)
       '@apidevtools/swagger-parser':
         specifier: ^13.1.0
         version: 13.1.0(openapi-types@12.1.3)
     devDependencies:
       '@redocly/openapi-core':
-        specifier: ^2.83.0
-        version: 2.83.0
+        specifier: ^2.84.0
+        version: 2.84.0
       '@types/node':
-        specifier: ^26.6.6
-        version: 26.6.6
+        specifier: ^26.6.11
+        version: 26.6.11
       husky:
         specifier: ^9.0.11
         version: 9.0.11
@@ -30,8 +30,8 @@ importers:
 
 packages:
 
-  '@apidevtools/json-schema-ref-parser@16.0.8':
-    resolution: {integrity: sha512-I/VwYjPV/OTQegEhO+ITP2cFUChohqMJ6pNSXx2Q2dLCbGGa5WWT1ATCFhjseapSCcfcFxk04Bg07dgwSs+Pxw==}
+  '@apidevtools/json-schema-ref-parser@16.1.1':
+    resolution: {integrity: sha512-RY1qaEozeVToivXj1lBq6X5pdmPz7sRxxXL7QloUPeOUYALWSM18hf/sI6JqzVXGsCLrZPkGGK19oHKP6UPQJw==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
       '@types/json-schema': ^7.0.15
@@ -56,18 +56,18 @@ packages:
   '@redocly/ajv@8.18.3':
     resolution: {integrity: sha512-l42u0of3hY98sN2A+M4qTX1O/KrpgGH32Hu9kP2GtHyD5Dfqq86PKFLe5dwaD8DEnNmlOlll2BAmeEtf0DaySg==}
 
-  '@redocly/config@0.77.0':
-    resolution: {integrity: sha512-TaPdvPMGdUPlNDhN//cxiyWT2Gh/zA2pV/DuX7NUwS/bLlnqi5ULwT+E1XZI+1k7FhEKjx8gopgsKVcj5DESCg==}
+  '@redocly/config@0.79.0':
+    resolution: {integrity: sha512-MIlhaeYlaExtz1C8kBkHDDE468vwL4OcutPaCj3ygl1leoL5neMlGAX0Ra8Sgt6n8FCwp62Ne6yJKTLbPr1Npw==}
 
-  '@redocly/openapi-core@2.83.0':
-    resolution: {integrity: sha512-6n0vLMffnvrgNShenPnq9L7r1Wc9+6GETMI0bcy30ukhF/c8tHZedxmsKIEgdxUPdFs9CPgmgq6udheXnKSesg==}
+  '@redocly/openapi-core@2.84.0':
+    resolution: {integrity: sha512-iuGTKiCfWrAsdNHyUCg/phbIWrWV4qwykccfXYTTVYLDlwsaQwJcCdrXpfOHOskQ6erynZPp+HZ6AZ7aVGjUlw==}
     engines: {node: '>=22.12.0 || >=20.19.0 <21.0.0', npm: '>=10'}
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
-  '@types/node@26.6.6':
-    resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@typescript/typescript-aix-ppc64@7.0.2':
     resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
@@ -208,8 +208,8 @@ packages:
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
 
-  argparse@2.0.1:
-    resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
+  argparse@3.0.4:
+    resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
 
   call-me-maybe@1.0.2:
     resolution: {integrity: sha512-HpX65o1Hnr9HH25ojC1YGs7HCQLq0GCOibSaWER0eNpgJ/Z1MZv2mTc7+xh6WOPxbRVcmgbv4hGU+uSQ/2xFZQ==}
@@ -236,8 +236,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  js-yaml@5.4.2:
-    resolution: {integrity: sha512-m+aqu+LwO1O6sIopafj8HUVl5aawITwZQe/yHpMCKjaWBaA/d07B/QdMb3529REftiU+RMMHL3Vlsw3hON7vWg==}
+  js-yaml@5.5.0:
+    resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
     hasBin: true
 
   json-schema-to-ts@3.1.1:
@@ -282,10 +282,10 @@ packages:
 
 snapshots:
 
-  '@apidevtools/json-schema-ref-parser@16.0.8(@types/json-schema@7.0.15)':
+  '@apidevtools/json-schema-ref-parser@16.1.1(@types/json-schema@7.0.15)':
     dependencies:
       '@types/json-schema': 7.0.15
-      js-yaml: 5.4.2
+      js-yaml: 5.5.0
 
   '@apidevtools/openapi-schemas@2.1.0': {}
 
@@ -293,7 +293,7 @@ snapshots:
 
   '@apidevtools/swagger-parser@13.1.0(openapi-types@12.1.3)':
     dependencies:
-      '@apidevtools/json-schema-ref-parser': 16.0.8(@types/json-schema@7.0.15)
+      '@apidevtools/json-schema-ref-parser': 16.1.1(@types/json-schema@7.0.15)
       '@apidevtools/openapi-schemas': 2.1.0
       '@apidevtools/swagger-methods': 3.0.2
       '@types/json-schema': 7.0.15
@@ -311,18 +311,18 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  '@redocly/config@0.77.0': {}
+  '@redocly/config@0.79.0': {}
 
-  '@redocly/openapi-core@2.83.0':
+  '@redocly/openapi-core@2.84.0':
     dependencies:
       '@redocly/ajv': 8.18.3
-      '@redocly/config': 0.77.0
+      '@redocly/config': 0.79.0
       ajv: '@redocly/ajv@8.18.3'
       ajv-formats: 3.0.1
       colorette: 2.0.20
       fastest-levenshtein: 1.0.16
       graphql: 16.14.2
-      js-yaml: 5.4.2
+      js-yaml: 5.5.0
       json-schema-to-ts: 3.1.1
       jsonpath-rfc9535: 1.3.0
       picomatch: 4.0.5
@@ -331,7 +331,7 @@ snapshots:
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/node@26.6.6':
+  '@types/node@26.6.11':
     dependencies:
       undici-types: 8.9.0
 
@@ -410,7 +410,7 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  argparse@2.0.1: {}
+  argparse@3.0.4: {}
 
   call-me-maybe@1.0.2: {}
 
@@ -426,9 +426,9 @@ snapshots:
 
   husky@9.0.11: {}
 
-  js-yaml@5.4.2:
+  js-yaml@5.5.0:
     dependencies:
-      argparse: 2.0.1
+      argparse: 3.0.4
 
   json-schema-to-ts@3.1.1:
     dependencies:

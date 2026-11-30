@@ -1,11 +1,11 @@
 {
   "dependencies": {
-    "@apidevtools/json-schema-ref-parser": "^16.0.8",
+    "@apidevtools/json-schema-ref-parser": "^16.1.1",
     "@apidevtools/swagger-parser": "^13.1.0"
   },
   "devDependencies": {
-    "@redocly/openapi-core": "^2.83.0",
-    "@types/node": "^26.6.6",
+    "@redocly/openapi-core": "^2.84.0",
+    "@types/node": "^26.6.11",
     "husky": "^9.0.11",
     "typescript": "^7.0.2"
   },
