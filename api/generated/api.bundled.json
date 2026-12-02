@@ -8642,7 +8642,7 @@
                 "$ref": "#/components/schemas/Config"
               }
             ],
-            "description": "The installation's config with the integration's latest revision merged in: the\nvalues reads, subscriptions and proxy calls use. Values set in `config` win over the\nrevision. Only returned by getInstallation when `includeResolvedConfig=true`.\n\n- `revisionId` is the revision the config was resolved against.\n- `read.objects` lists the objects in `config`. Revision fields marked required are\n  always selected, and `schedule`, `destination` and `backfill` fall back\n  to the revision.\n- `subscribe.objects` lists every object in `config` or the revision. Objects with no\n  enabled event are listed but not subscribed. When `inheritFieldsAndMappings` is\n  true, the object uses the fields and mappings of the matching `read.objects` entry.\n- `write` is the same as in `config`.\n- `proxy.enabled` falls back to the revision.\n"
+            "description": "The installation's config with the integration's latest revision merged in: the\nvalues reads, subscriptions and proxy calls use. Values set in `config` win over the\nrevision. Only returned by getInstallation when `includeResolvedConfig=true`.\n"
           }
         }
       },
