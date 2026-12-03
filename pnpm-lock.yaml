@@ -16,8 +16,8 @@ importers:
         version: 13.1.0(openapi-types@12.1.3)
     devDependencies:
       '@redocly/openapi-core':
-        specifier: ^2.84.0
-        version: 2.84.0
+        specifier: ^2.85.0
+        version: 2.85.0
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -56,11 +56,11 @@ packages:
   '@redocly/ajv@8.18.3':
     resolution: {integrity: sha512-l42u0of3hY98sN2A+M4qTX1O/KrpgGH32Hu9kP2GtHyD5Dfqq86PKFLe5dwaD8DEnNmlOlll2BAmeEtf0DaySg==}
 
-  '@redocly/config@0.79.0':
-    resolution: {integrity: sha512-MIlhaeYlaExtz1C8kBkHDDE468vwL4OcutPaCj3ygl1leoL5neMlGAX0Ra8Sgt6n8FCwp62Ne6yJKTLbPr1Npw==}
+  '@redocly/config@0.79.1':
+    resolution: {integrity: sha512-K+7ztQ6VeiD7ja0LfUAG3xLro+33C+PCCyNMmX3BN1i7zae12GAbhoPwclgP/MnjbxRo61vqC49cEu/pG+f0bA==}
 
-  '@redocly/openapi-core@2.84.0':
-    resolution: {integrity: sha512-iuGTKiCfWrAsdNHyUCg/phbIWrWV4qwykccfXYTTVYLDlwsaQwJcCdrXpfOHOskQ6erynZPp+HZ6AZ7aVGjUlw==}
+  '@redocly/openapi-core@2.85.0':
+    resolution: {integrity: sha512-DtQDLDs88q7bGiSp1yM0TaMhOePXZUJMVvweTzq1+C+eBTiY1ssMjzBiYvuOgva8upG1EcqkdnjsQlNn5KOx0Q==}
     engines: {node: '>=22.12.0 || >=20.19.0 <21.0.0', npm: '>=10'}
 
   '@types/json-schema@7.0.15':
@@ -311,12 +311,12 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  '@redocly/config@0.79.0': {}
+  '@redocly/config@0.79.1': {}
 
-  '@redocly/openapi-core@2.84.0':
+  '@redocly/openapi-core@2.85.0':
     dependencies:
       '@redocly/ajv': 8.18.3
-      '@redocly/config': 0.79.0
+      '@redocly/config': 0.79.1
       ajv: '@redocly/ajv@8.18.3'
       ajv-formats: 3.0.1
       colorette: 2.0.20
