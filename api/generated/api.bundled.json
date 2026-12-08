@@ -3841,7 +3841,7 @@
             "name": "apiKey",
             "in": "path",
             "required": true,
-            "description": "API key to access Ampersand APIs.",
+            "description": "The API key's ID, or the API key itself. Use the ID, so the key stays out of URLs.",
             "schema": {
               "type": "string"
             }
@@ -3902,7 +3902,7 @@
             "name": "apiKey",
             "in": "path",
             "required": true,
-            "description": "API key to access Ampersand APIs.",
+            "description": "The API key's ID, or the API key itself. Use the ID, so the key stays out of URLs.",
             "schema": {
               "type": "string"
             }
@@ -3946,7 +3946,7 @@
             "name": "apiKey",
             "in": "path",
             "required": true,
-            "description": "API key to access Ampersand APIs.",
+            "description": "The API key's ID, or the API key itself. Use the ID, so the key stays out of URLs.",
             "schema": {
               "type": "string"
             }
@@ -9439,16 +9439,25 @@
         "title": "API Key",
         "type": "object",
         "required": [
-          "key",
           "projectId",
           "label",
           "scopes"
         ],
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "The API key's ID. Use it to get, update or delete the key without sending the key itself.",
+            "example": "9f7c3e2a-61b8-4f5c-8d1a-eb24f3b05d79"
+          },
           "key": {
             "type": "string",
-            "description": "The API key.",
+            "description": "The API key. It is always returned when the key is created, but other responses may leave it out, so store it when you create it.",
             "example": "api-key-123"
+          },
+          "maskedKey": {
+            "type": "string",
+            "description": "The first four characters of the API key, followed by `[redacted]`. It is safe to display.",
+            "example": "ABCD[redacted]"
           },
           "label": {
             "type": "string",
