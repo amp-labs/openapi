@@ -9456,8 +9456,8 @@
           },
           "maskedKey": {
             "type": "string",
-            "description": "The first four characters of the API key, followed by `[redacted]`. It is safe to display.",
-            "example": "ABCD[redacted]"
+            "description": "The first four characters of the API key, followed by a `*` for each of its other characters. It is safe to display.",
+            "example": "ABCD***********************************"
           },
           "label": {
             "type": "string",
