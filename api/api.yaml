@@ -253,6 +253,8 @@ paths:
                   type: string
                   description: The ID of the organization this project belongs to. Obtain this from the Ampersand Dashboard or by calling `GET /orgs`.
                   example: 9f7c3e2a-61b8-4f5c-8d1a-eb24f3b05d79
+                environment:
+                  $ref: "#/components/schemas/ProjectEnvironment"
             example:
               appName: MailMonkey
               name: mailmonkey-staging
@@ -5673,6 +5675,17 @@ components:
             webhookSigningKey:
               type: string
               description: Webhook signing key for the destination (only included for webhook destinations)
+    ProjectEnvironment:
+      title: Project Environment
+      type: string
+      enum:
+        - production
+        - development
+      default: production
+      description: |
+        What the project is for. `production` is a project that serves your customers. `development` is a project
+        for demos, sandboxes or testing. It is set when the project is created.
+      example: production
     Project:
       title: Project
       required:
@@ -5707,6 +5720,8 @@ components:
           type: string
           description: The time the project was updated.
           format: date-time
+        environment:
+          $ref: "#/components/schemas/ProjectEnvironment"
         entitlements:
           type: object
           description: Plan-based feature flags for the project. These are managed by Ampersand and cannot be set via the API.
