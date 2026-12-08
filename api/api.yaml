@@ -345,7 +345,7 @@ paths:
     patch:
       summary: Update a project
       operationId: updateProject
-      description: Update a project's mutable fields using field masks. Currently, the updatable fields are `appName` (the display name shown to end users), `name` (the unique project identifier) and `environment` (whether the project is for production or development).
+      description: Update a project's mutable fields using field masks. Currently, the updatable fields are `appName` (the display name shown to end users) and `name` (the unique project identifier).
       tags: ["Project"]
       parameters:
         - name: projectIdOrName
@@ -374,7 +374,6 @@ paths:
                     not listed here will be ignored. Allowed values:
                     - `appName` - the display name of the application, shown to end users during the connection flow.
                     - `name` - the unique project identifier (must be unique within your organization).
-                    - `environment` - whether the project is for production or development.
                   example: ["appName"]
                 project:
                   type: object
@@ -387,8 +386,6 @@ paths:
                       type: string
                       description: The unique name for the project. Must be unique within the organization.
                       example: mailmonkey-staging
-                    environment:
-                      $ref: "#/components/schemas/ProjectEnvironment"
                   description: |
                     The project fields to update. Only fields whose paths are listed in `updateMask`
                     will be applied; all other fields in this object are ignored.
@@ -5677,7 +5674,7 @@ components:
       default: production
       description: |
         What the project is for. `production` is a project that serves your customers. `development` is a project
-        for demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.
+        for demos, sandboxes or testing. It is set when the project is created.
       example: production
     Project:
       title: Project
