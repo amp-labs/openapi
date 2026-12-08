@@ -2172,6 +2172,17 @@
                         "description": "The time the project was updated.",
                         "format": "date-time"
                       },
+                      "environment": {
+                        "title": "Project Environment",
+                        "type": "string",
+                        "enum": [
+                          "production",
+                          "development"
+                        ],
+                        "default": "production",
+                        "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+                        "example": "production"
+                      },
                       "entitlements": {
                         "type": "object",
                         "description": "Plan-based feature flags for the project. These are managed by Ampersand and cannot be set via the API.",
@@ -2404,6 +2415,17 @@
                     "type": "string",
                     "description": "The ID of the organization this project belongs to. Obtain this from the Ampersand Dashboard or by calling `GET /orgs`.",
                     "example": "9f7c3e2a-61b8-4f5c-8d1a-eb24f3b05d79"
+                  },
+                  "environment": {
+                    "title": "Project Environment",
+                    "type": "string",
+                    "enum": [
+                      "production",
+                      "development"
+                    ],
+                    "default": "production",
+                    "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+                    "example": "production"
                   }
                 }
               },
@@ -2461,6 +2483,17 @@
                       "type": "string",
                       "description": "The time the project was updated.",
                       "format": "date-time"
+                    },
+                    "environment": {
+                      "title": "Project Environment",
+                      "type": "string",
+                      "enum": [
+                        "production",
+                        "development"
+                      ],
+                      "default": "production",
+                      "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+                      "example": "production"
                     },
                     "entitlements": {
                       "type": "object",
@@ -3053,6 +3086,17 @@
                       "description": "The time the project was updated.",
                       "format": "date-time"
                     },
+                    "environment": {
+                      "title": "Project Environment",
+                      "type": "string",
+                      "enum": [
+                        "production",
+                        "development"
+                      ],
+                      "default": "production",
+                      "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+                      "example": "production"
+                    },
                     "entitlements": {
                       "type": "object",
                       "description": "Plan-based feature flags for the project. These are managed by Ampersand and cannot be set via the API.",
@@ -3245,7 +3289,7 @@
       "patch": {
         "summary": "Update a project",
         "operationId": "updateProject",
-        "description": "Update a project's mutable fields using field masks. Currently, the updatable fields are `appName` (the display name shown to end users) and `name` (the unique project identifier).",
+        "description": "Update a project's mutable fields using field masks. Currently, the updatable fields are `appName` (the display name shown to end users), `name` (the unique project identifier) and `environment` (whether the project is for production or development).",
         "tags": [
           "Project"
         ],
@@ -3276,7 +3320,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "Array of field paths specifying which fields to update. Each path must have a\ncorresponding value in the `project` object. A field included in `project` but\nnot listed here will be ignored. Allowed values:\n- `appName` - the display name of the application, shown to end users during the connection flow.\n- `name` - the unique project identifier (must be unique within your organization).\n",
+                    "description": "Array of field paths specifying which fields to update. Each path must have a\ncorresponding value in the `project` object. A field included in `project` but\nnot listed here will be ignored. Allowed values:\n- `appName` - the display name of the application, shown to end users during the connection flow.\n- `name` - the unique project identifier (must be unique within your organization).\n- `environment` - whether the project is for production or development.\n",
                     "example": [
                       "appName"
                     ]
@@ -3293,6 +3337,17 @@
                         "type": "string",
                         "description": "The unique name for the project. Must be unique within the organization.",
                         "example": "mailmonkey-staging"
+                      },
+                      "environment": {
+                        "title": "Project Environment",
+                        "type": "string",
+                        "enum": [
+                          "production",
+                          "development"
+                        ],
+                        "default": "production",
+                        "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+                        "example": "production"
                       }
                     },
                     "description": "The project fields to update. Only fields whose paths are listed in `updateMask`\nwill be applied; all other fields in this object are ignored.\n"
@@ -3356,6 +3411,17 @@
                       "type": "string",
                       "description": "The time the project was updated.",
                       "format": "date-time"
+                    },
+                    "environment": {
+                      "title": "Project Environment",
+                      "type": "string",
+                      "enum": [
+                        "production",
+                        "development"
+                      ],
+                      "default": "production",
+                      "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+                      "example": "production"
                     },
                     "entitlements": {
                       "type": "object",
@@ -58976,6 +59042,17 @@
                                 "description": "The time the project was updated.",
                                 "format": "date-time"
                               },
+                              "environment": {
+                                "title": "Project Environment",
+                                "type": "string",
+                                "enum": [
+                                  "production",
+                                  "development"
+                                ],
+                                "default": "production",
+                                "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+                                "example": "production"
+                              },
                               "entitlements": {
                                 "type": "object",
                                 "description": "Plan-based feature flags for the project. These are managed by Ampersand and cannot be set via the API.",
@@ -59394,6 +59471,17 @@
                                 "type": "string",
                                 "description": "The time the project was updated.",
                                 "format": "date-time"
+                              },
+                              "environment": {
+                                "title": "Project Environment",
+                                "type": "string",
+                                "enum": [
+                                  "production",
+                                  "development"
+                                ],
+                                "default": "production",
+                                "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+                                "example": "production"
                               },
                               "entitlements": {
                                 "type": "object",
@@ -71169,6 +71257,17 @@
           }
         }
       },
+      "ProjectEnvironment": {
+        "title": "Project Environment",
+        "type": "string",
+        "enum": [
+          "production",
+          "development"
+        ],
+        "default": "production",
+        "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+        "example": "production"
+      },
       "Project": {
         "title": "Project",
         "required": [
@@ -71209,6 +71308,17 @@
             "type": "string",
             "description": "The time the project was updated.",
             "format": "date-time"
+          },
+          "environment": {
+            "title": "Project Environment",
+            "type": "string",
+            "enum": [
+              "production",
+              "development"
+            ],
+            "default": "production",
+            "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+            "example": "production"
           },
           "entitlements": {
             "type": "object",
@@ -78958,6 +79068,17 @@
                       "type": "string",
                       "description": "The time the project was updated.",
                       "format": "date-time"
+                    },
+                    "environment": {
+                      "title": "Project Environment",
+                      "type": "string",
+                      "enum": [
+                        "production",
+                        "development"
+                      ],
+                      "default": "production",
+                      "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.\n",
+                      "example": "production"
                     },
                     "entitlements": {
                       "type": "object",

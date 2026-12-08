@@ -253,6 +253,8 @@ paths:
                   type: string
                   description: The ID of the organization this project belongs to. Obtain this from the Ampersand Dashboard or by calling `GET /orgs`.
                   example: 9f7c3e2a-61b8-4f5c-8d1a-eb24f3b05d79
+                environment:
+                  $ref: "#/components/schemas/ProjectEnvironment"
             example:
               appName: MailMonkey
               name: mailmonkey-staging
@@ -343,7 +345,7 @@ paths:
     patch:
       summary: Update a project
       operationId: updateProject
-      description: Update a project's mutable fields using field masks. Currently, the updatable fields are `appName` (the display name shown to end users) and `name` (the unique project identifier).
+      description: Update a project's mutable fields using field masks. Currently, the updatable fields are `appName` (the display name shown to end users), `name` (the unique project identifier) and `environment` (whether the project is for production or development).
       tags: ["Project"]
       parameters:
         - name: projectIdOrName
@@ -372,6 +374,7 @@ paths:
                     not listed here will be ignored. Allowed values:
                     - `appName` - the display name of the application, shown to end users during the connection flow.
                     - `name` - the unique project identifier (must be unique within your organization).
+                    - `environment` - whether the project is for production or development.
                   example: ["appName"]
                 project:
                   type: object
@@ -384,6 +387,8 @@ paths:
                       type: string
                       description: The unique name for the project. Must be unique within the organization.
                       example: mailmonkey-staging
+                    environment:
+                      $ref: "#/components/schemas/ProjectEnvironment"
                   description: |
                     The project fields to update. Only fields whose paths are listed in `updateMask`
                     will be applied; all other fields in this object are ignored.
@@ -5663,6 +5668,17 @@ components:
             webhookSigningKey:
               type: string
               description: Webhook signing key for the destination (only included for webhook destinations)
+    ProjectEnvironment:
+      title: Project Environment
+      type: string
+      enum:
+        - production
+        - development
+      default: production
+      description: |
+        What the project is for. `production` is a project that serves your customers. `development` is a project
+        for demos, sandboxes or testing. Your plan may bill groups in production and development projects differently.
+      example: production
     Project:
       title: Project
       required:
@@ -5697,6 +5713,8 @@ components:
           type: string
           description: The time the project was updated.
           format: date-time
+        environment:
+          $ref: "#/components/schemas/ProjectEnvironment"
         entitlements:
           type: object
           description: Plan-based feature flags for the project. These are managed by Ampersand and cannot be set via the API.
