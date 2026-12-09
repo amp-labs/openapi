@@ -8287,6 +8287,27 @@
         "description": "What the project is for. `production` is a project that serves your customers. `development` is a project\nfor demos, sandboxes or testing. It is set when the project is created.\n",
         "example": "production"
       },
+      "ProjectCounts": {
+        "title": "Project Counts",
+        "type": "object",
+        "description": "How many projects an org has in each environment. My-info reports it for the builder's org, and leaves it out when the builder has no org.",
+        "required": [
+          "production",
+          "development"
+        ],
+        "properties": {
+          "production": {
+            "type": "integer",
+            "description": "The number of production projects.",
+            "example": 1
+          },
+          "development": {
+            "type": "integer",
+            "description": "The number of development projects.",
+            "example": 2
+          }
+        }
+      },
       "Project": {
         "title": "Project",
         "required": [
@@ -9773,6 +9794,9 @@
                 "$ref": "#/components/schemas/Org"
               }
             }
+          },
+          "orgProjectCounts": {
+            "$ref": "#/components/schemas/ProjectCounts"
           }
         }
       },
