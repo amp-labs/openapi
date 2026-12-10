@@ -15671,7 +15671,7 @@
                         "allOf": [
                           {
                             "title": "Resolved Config",
-                            "description": "An installation's config content merged with an integration revision. It is computed when\nrequested and is not stored, so it has no ID, creator or create time.\n",
+                            "description": "An installation's config content merged with an integration revision.",
                             "required": [
                               "revisionId",
                               "content"
@@ -22157,7 +22157,7 @@
                       "allOf": [
                         {
                           "title": "Resolved Config",
-                          "description": "An installation's config content merged with an integration revision. It is computed when\nrequested and is not stored, so it has no ID, creator or create time.\n",
+                          "description": "An installation's config content merged with an integration revision.",
                           "required": [
                             "revisionId",
                             "content"
@@ -27041,7 +27041,7 @@
                       "allOf": [
                         {
                           "title": "Resolved Config",
-                          "description": "An installation's config content merged with an integration revision. It is computed when\nrequested and is not stored, so it has no ID, creator or create time.\n",
+                          "description": "An installation's config content merged with an integration revision.",
                           "required": [
                             "revisionId",
                             "content"
@@ -32582,7 +32582,7 @@
                       "allOf": [
                         {
                           "title": "Resolved Config",
-                          "description": "An installation's config content merged with an integration revision. It is computed when\nrequested and is not stored, so it has no ID, creator or create time.\n",
+                          "description": "An installation's config content merged with an integration revision.",
                           "required": [
                             "revisionId",
                             "content"
@@ -37622,7 +37622,7 @@
                       "allOf": [
                         {
                           "title": "Resolved Config",
-                          "description": "An installation's config content merged with an integration revision. It is computed when\nrequested and is not stored, so it has no ID, creator or create time.\n",
+                          "description": "An installation's config content merged with an integration revision.",
                           "required": [
                             "revisionId",
                             "content"
@@ -42859,7 +42859,7 @@
                         "allOf": [
                           {
                             "title": "Resolved Config",
-                            "description": "An installation's config content merged with an integration revision. It is computed when\nrequested and is not stored, so it has no ID, creator or create time.\n",
+                            "description": "An installation's config content merged with an integration revision.",
                             "required": [
                               "revisionId",
                               "content"
@@ -86124,7 +86124,7 @@
             "allOf": [
               {
                 "title": "Resolved Config",
-                "description": "An installation's config content merged with an integration revision. It is computed when\nrequested and is not stored, so it has no ID, creator or create time.\n",
+                "description": "An installation's config content merged with an integration revision.",
                 "required": [
                   "revisionId",
                   "content"
@@ -89746,7 +89746,7 @@
       },
       "ResolvedConfig": {
         "title": "Resolved Config",
-        "description": "An installation's config content merged with an integration revision. It is computed when\nrequested and is not stored, so it has no ID, creator or create time.\n",
+        "description": "An installation's config content merged with an integration revision.",
         "required": [
           "revisionId",
           "content"

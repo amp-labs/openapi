@@ -6032,9 +6032,7 @@ components:
           $ref: "../config/config.yaml#/components/schemas/ConfigContent"
     ResolvedConfig:
       title: Resolved Config
-      description: |
-        An installation's config content merged with an integration revision. It is computed when
-        requested and is not stored, so it has no ID, creator or create time.
+      description: An installation's config content merged with an integration revision.
       required:
         - revisionId
         - content
