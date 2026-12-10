@@ -1326,13 +1326,12 @@
               "type": "object",
               "required": [
                 "objectName",
-                "destination",
-                "inheritFieldsAndMappings"
+                "destination"
               ],
               "properties": {
                 "inheritFieldsAndMappings": {
                   "type": "boolean",
-                  "description": "Whether to inherit fields and mappings from the read config.",
+                  "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                   "example": true
                 },
                 "objectName": {
@@ -1451,13 +1450,12 @@
         "type": "object",
         "required": [
           "objectName",
-          "destination",
-          "inheritFieldsAndMappings"
+          "destination"
         ],
         "properties": {
           "inheritFieldsAndMappings": {
             "type": "boolean",
-            "description": "Whether to inherit fields and mappings from the read config.",
+            "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
             "example": true
           },
           "objectName": {
@@ -2979,13 +2977,12 @@
                           "type": "object",
                           "required": [
                             "objectName",
-                            "destination",
-                            "inheritFieldsAndMappings"
+                            "destination"
                           ],
                           "properties": {
                             "inheritFieldsAndMappings": {
                               "type": "boolean",
-                              "description": "Whether to inherit fields and mappings from the read config.",
+                              "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                               "example": true
                             },
                             "objectName": {
@@ -3114,13 +3111,12 @@
                               "type": "object",
                               "required": [
                                 "objectName",
-                                "destination",
-                                "inheritFieldsAndMappings"
+                                "destination"
                               ],
                               "properties": {
                                 "inheritFieldsAndMappings": {
                                   "type": "boolean",
-                                  "description": "Whether to inherit fields and mappings from the read config.",
+                                  "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                                   "example": true
                                 },
                                 "objectName": {
@@ -4529,13 +4525,12 @@
                   "type": "object",
                   "required": [
                     "objectName",
-                    "destination",
-                    "inheritFieldsAndMappings"
+                    "destination"
                   ],
                   "properties": {
                     "inheritFieldsAndMappings": {
                       "type": "boolean",
-                      "description": "Whether to inherit fields and mappings from the read config.",
+                      "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                       "example": true
                     },
                     "objectName": {
@@ -4664,13 +4659,12 @@
                       "type": "object",
                       "required": [
                         "objectName",
-                        "destination",
-                        "inheritFieldsAndMappings"
+                        "destination"
                       ],
                       "properties": {
                         "inheritFieldsAndMappings": {
                           "type": "boolean",
-                          "description": "Whether to inherit fields and mappings from the read config.",
+                          "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                           "example": true
                         },
                         "objectName": {
@@ -4804,13 +4798,12 @@
             "type": "object",
             "required": [
               "objectName",
-              "destination",
-              "inheritFieldsAndMappings"
+              "destination"
             ],
             "properties": {
               "inheritFieldsAndMappings": {
                 "type": "boolean",
-                "description": "Whether to inherit fields and mappings from the read config.",
+                "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                 "example": true
               },
               "objectName": {
@@ -5378,13 +5371,12 @@
                       "type": "object",
                       "required": [
                         "objectName",
-                        "destination",
-                        "inheritFieldsAndMappings"
+                        "destination"
                       ],
                       "properties": {
                         "inheritFieldsAndMappings": {
                           "type": "boolean",
-                          "description": "Whether to inherit fields and mappings from the read config.",
+                          "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                           "example": true
                         },
                         "objectName": {
