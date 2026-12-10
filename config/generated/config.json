@@ -1457,8 +1457,7 @@
               "properties": {
                 "inheritFieldsAndMappings": {
                   "type": "boolean",
-                  "nullable": true,
-                  "description": "Whether to inherit fields and mappings from the read config. When omitted, the integration's `inheritFieldsAndMapping` from amp.yaml is used. If true, fields and mappings come from the matching read config object. If false, nothing is inherited from the read config.",
+                  "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                   "example": true
                 },
                 "objectName": {
@@ -1631,8 +1630,7 @@
         "properties": {
           "inheritFieldsAndMappings": {
             "type": "boolean",
-            "nullable": true,
-            "description": "Whether to inherit fields and mappings from the read config. When omitted, the integration's `inheritFieldsAndMapping` from amp.yaml is used. If true, fields and mappings come from the matching read config object. If false, nothing is inherited from the read config.",
+            "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
             "example": true
           },
           "objectName": {
@@ -3391,8 +3389,7 @@
                           "properties": {
                             "inheritFieldsAndMappings": {
                               "type": "boolean",
-                              "nullable": true,
-                              "description": "Whether to inherit fields and mappings from the read config. When omitted, the integration's `inheritFieldsAndMapping` from amp.yaml is used. If true, fields and mappings come from the matching read config object. If false, nothing is inherited from the read config.",
+                              "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                               "example": true
                             },
                             "objectName": {
@@ -3573,8 +3570,7 @@
                               "properties": {
                                 "inheritFieldsAndMappings": {
                                   "type": "boolean",
-                                  "nullable": true,
-                                  "description": "Whether to inherit fields and mappings from the read config. When omitted, the integration's `inheritFieldsAndMapping` from amp.yaml is used. If true, fields and mappings come from the matching read config object. If false, nothing is inherited from the read config.",
+                                  "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                                   "example": true
                                 },
                                 "objectName": {
@@ -5135,8 +5131,7 @@
                   "properties": {
                     "inheritFieldsAndMappings": {
                       "type": "boolean",
-                      "nullable": true,
-                      "description": "Whether to inherit fields and mappings from the read config. When omitted, the integration's `inheritFieldsAndMapping` from amp.yaml is used. If true, fields and mappings come from the matching read config object. If false, nothing is inherited from the read config.",
+                      "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                       "example": true
                     },
                     "objectName": {
@@ -5317,8 +5312,7 @@
                       "properties": {
                         "inheritFieldsAndMappings": {
                           "type": "boolean",
-                          "nullable": true,
-                          "description": "Whether to inherit fields and mappings from the read config. When omitted, the integration's `inheritFieldsAndMapping` from amp.yaml is used. If true, fields and mappings come from the matching read config object. If false, nothing is inherited from the read config.",
+                          "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                           "example": true
                         },
                         "objectName": {
@@ -5478,8 +5472,7 @@
             "properties": {
               "inheritFieldsAndMappings": {
                 "type": "boolean",
-                "nullable": true,
-                "description": "Whether to inherit fields and mappings from the read config. When omitted, the integration's `inheritFieldsAndMapping` from amp.yaml is used. If true, fields and mappings come from the matching read config object. If false, nothing is inherited from the read config.",
+                "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                 "example": true
               },
               "objectName": {
@@ -6115,8 +6108,7 @@
                       "properties": {
                         "inheritFieldsAndMappings": {
                           "type": "boolean",
-                          "nullable": true,
-                          "description": "Whether to inherit fields and mappings from the read config. When omitted, the integration's `inheritFieldsAndMapping` from amp.yaml is used. If true, fields and mappings come from the matching read config object. If false, nothing is inherited from the read config.",
+                          "description": "Whether to inherit fields and mappings from the read config. When omitted, defers to what's specified in amp.yaml. If it is also not specified in amp.yaml, then it defaults to true.\n",
                           "example": true
                         },
                         "objectName": {
