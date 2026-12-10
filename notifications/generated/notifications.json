@@ -572,7 +572,8 @@
           {
             "type": "object",
             "required": [
-              "objectName"
+              "objectName",
+              "error"
             ],
             "properties": {
               "objectName": {
@@ -2350,7 +2351,8 @@
               {
                 "type": "object",
                 "required": [
-                  "objectName"
+                  "objectName",
+                  "error"
                 ],
                 "properties": {
                   "objectName": {
