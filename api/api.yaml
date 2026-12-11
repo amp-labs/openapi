@@ -4115,6 +4115,58 @@ paths:
             application/problem+json:
               schema:
                 $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+  /orgs/{orgId}/memberships:revoke:
+    post:
+      summary: Remove user from an organization
+      description: >-
+        Removes a builder from an organization, for example when they leave the company. Only an
+        owner of the organization can do this. The builder is removed from all of the organization's
+        teams and loses any roles granted to them directly on the organization or its projects. Their
+        account is not deleted. Returns 400 if builderId is not a UUID or is your own builder ID (you
+        cannot remove yourself), 403 if you are not an owner of the organization, 404 if the builder
+        is not a member of the organization, and 409 if the change would leave the organization
+        without an owner.
+      operationId: removeUserFromOrg
+      tags: ["Org"]
+      security: # Only bearer auth works for this endpoint
+        - Bearer: []
+      parameters:
+        - name: orgId
+          in: path
+          required: true
+          description: ID of the organization.
+          schema:
+            type: string
+          example: 9f7c3e2a-61b8-4f5c-8d1a-eb24f3b05d79
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - builderId
+              properties:
+                builderId:
+                  type: string
+                  format: uuid
+                  description: The ID of the builder to remove from the organization.
+                  example: 3b1f6a4e-8c2d-4e7f-9a10-5d6c7b8e9f01
+      responses:
+        204:
+          description: User removed from the organization
+        400:
+          description: Bad Request - builderId is not a UUID, or is your own builder ID
+          content:
+            application/problem+json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/InputValidationProblem"
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
   /my-info:
     get:
       x-speakeasy-ignore: true
