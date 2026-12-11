@@ -8656,7 +8656,7 @@
           "resolvedConfig": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Config"
+                "$ref": "#/components/schemas/ResolvedConfig"
               }
             ],
             "description": "The installation's config with the integration's latest revision merged in: the\nvalues reads, subscriptions and proxy calls use. Values set in `config` win over the\nrevision. Only returned by getInstallation when `includeResolvedConfig=true`.\n"
@@ -8723,6 +8723,25 @@
             "type": "string",
             "description": "The person who created the config, in the format of \"consumer:{consumer-id}\" or \"builder:{builder-id}\".",
             "example": "builder:builder-123"
+          },
+          "content": {
+            "$ref": "#/components/schemas/ConfigContent"
+          }
+        }
+      },
+      "ResolvedConfig": {
+        "title": "Resolved Config",
+        "description": "An installation's config content merged with an integration revision.",
+        "required": [
+          "revisionId",
+          "content"
+        ],
+        "type": "object",
+        "properties": {
+          "revisionId": {
+            "type": "string",
+            "description": "The ID of the integration's latest revision, which the config was resolved against.",
+            "example": "revision-123"
           },
           "content": {
             "$ref": "#/components/schemas/ConfigContent"
