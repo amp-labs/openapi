@@ -4,8 +4,8 @@
     "@apidevtools/swagger-parser": "^13.1.0"
   },
   "devDependencies": {
-    "@redocly/openapi-core": "^2.88.0",
-    "@types/node": "^26.6.11",
+    "@redocly/openapi-core": "^2.90.0",
+    "@types/node": "^26.6.12",
     "husky": "^9.0.11",
     "typescript": "^7.0.2"
   },
