@@ -522,7 +522,7 @@
     "/projects/{projectIdOrName}/integrations/{integrationId}/installations/{installationId}:pause": {
       "post": {
         "summary": "Pause reads for an installation",
-        "description": "Pauses scheduled reads for the selected objects and requests cancellation of their running scheduled and triggered (on-demand) reads. Triggered reads can be canceled even if the object has no schedule or its schedule is already paused. Select objects in the request body, for example `{\"objects\": [\"jobs\"]}`. If `objects` is omitted or empty, this applies to all read objects on the installation. You can still trigger reads after pausing.\n\nCancellation is best effort. A `204` response means the request was accepted; it does not confirm that running reads have stopped.",
+        "description": "Pauses scheduled reads for the selected objects and requests cancellation of their running scheduled and triggered reads. Select objects in the request body, for example `{\"objects\": [\"jobs\"]}`. If `objects` is omitted or empty, this applies to all read objects on the installation that may be running on a schedule or as triggered reads. Cancellation is best effort.",
         "operationId": "pauseReads",
         "tags": [
           "Read"
