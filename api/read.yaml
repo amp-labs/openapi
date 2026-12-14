@@ -64,14 +64,13 @@ paths:
     post:
       summary: Pause reads for an installation
       description: >-
-        Pauses the read schedules of the selected objects and requests
-        cancellation of any running reads started by those schedules, including
-        older triggered reads. It also requests cancellation of running triggered
-        reads started as independent jobs by the current API, even when the
-        object has no schedule or its schedule is already paused. Select objects
-        in the request body, for example `{"objects": ["jobs"]}`. If `objects` is omitted or
-        empty, this applies to all read objects on the installation. New
-        triggered reads can still be started afterward.
+        Pauses scheduled reads for the selected objects and requests
+        cancellation of their running scheduled and triggered (on-demand) reads.
+        Triggered reads can be canceled even if the object has no schedule or its
+        schedule is already paused. Select objects in the request body, for
+        example `{"objects": ["jobs"]}`. If `objects` is omitted or empty, this
+        applies to all read objects on the installation. You can still trigger
+        reads after pausing.
 
 
         Cancellation is best effort. A `204` response means the request was
