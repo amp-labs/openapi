@@ -16,8 +16,8 @@ importers:
         version: 13.1.0(openapi-types@12.1.3)
     devDependencies:
       '@redocly/openapi-core':
-        specifier: ^2.90.0
-        version: 2.90.0
+        specifier: ^2.91.0
+        version: 2.91.0
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -56,11 +56,11 @@ packages:
   '@redocly/ajv@8.18.3':
     resolution: {integrity: sha512-l42u0of3hY98sN2A+M4qTX1O/KrpgGH32Hu9kP2GtHyD5Dfqq86PKFLe5dwaD8DEnNmlOlll2BAmeEtf0DaySg==}
 
-  '@redocly/config@0.86.0':
-    resolution: {integrity: sha512-I6bDHwc4OnrWV2ayZq9HCN1sSuqHW6Mr0+p9oonfW9+QA6D+38eaZNc4SiLRvB4bEthvqibFqTxcj0Sxu+/+1Q==}
+  '@redocly/config@0.87.0':
+    resolution: {integrity: sha512-g1byQpHvOXw7Jg1NT5IIvOhtmNwOD9L501dY960Z3EX7Sf0BPhfzUvtiytwwmVmwR69MYwHktwmm+zAbpbt0UQ==}
 
-  '@redocly/openapi-core@2.90.0':
-    resolution: {integrity: sha512-zWM3zUI5eXyjuNwMep50dgme7vqBabvTR7+hDixHfad5su/86144V3vfuLxZ+x1e8JyC3ZGQPqlHPcE5R1uleQ==}
+  '@redocly/openapi-core@2.91.0':
+    resolution: {integrity: sha512-diyEnn2Zn0THVn4qIPtBkS89llCJMUHfOCrWbjLNp29H6T/YDo/LPD1NXSRJ7lXuWJ6voY0gfS7wA7zLPJtJSQ==}
     engines: {node: '>=22.13.0', npm: '>=10'}
 
   '@types/json-schema@7.0.15':
@@ -254,10 +254,6 @@ packages:
   openapi-types@12.1.3:
     resolution: {integrity: sha512-N4YtSYJqghVu4iek2ZUvcN/0aqH1kRDuNqzcycDxhOUpg7GdvLa2F3DgS6yBNhInhv2r/6I0Flkn7CqL8+nIcw==}
 
-  picomatch@4.0.5:
-    resolution: {integrity: sha512-RvwwcruNjI1ncT5xRakeyS9Lf8lcItv34KD+aif+VH9kduAyfYBipGh12274xtenIPZ119/R9BdTBa8gAwSh0A==}
-    engines: {node: '>=12'}
-
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
@@ -315,14 +311,14 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  '@redocly/config@0.86.0':
+  '@redocly/config@0.87.0':
     dependencies:
       picomatch: 4.0.7
 
-  '@redocly/openapi-core@2.90.0':
+  '@redocly/openapi-core@2.91.0':
     dependencies:
       '@redocly/ajv': 8.18.3
-      '@redocly/config': 0.86.0
+      '@redocly/config': 0.87.0
       ajv: '@redocly/ajv@8.18.3'
       ajv-formats: 3.0.1
       colorette: 2.0.20
@@ -331,7 +327,7 @@ snapshots:
       js-yaml: 5.5.0
       json-schema-to-ts: 3.1.1
       jsonpath-rfc9535: 1.3.0
-      picomatch: 4.0.5
+      picomatch: 4.0.7
       pluralize: 8.0.0
       yaml-ast-parser: 0.0.43
 
@@ -446,8 +442,6 @@ snapshots:
   jsonpath-rfc9535@1.3.0: {}
 
   openapi-types@12.1.3: {}
-
-  picomatch@4.0.5: {}
 
   picomatch@4.0.7: {}
 
