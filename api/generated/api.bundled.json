@@ -13066,13 +13066,20 @@
         "title": "Supported Operators for Search Action",
         "type": "object",
         "required": [
-          "equals"
+          "equals",
+          "includes"
         ],
         "properties": {
           "equals": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the connector supports the equality operator."
+          },
+          "includes": {
+            "type": "boolean",
+            "description": "Whether the connector supports the set membership operator."
           }
-        }
+        },
+        "additionalProperties": false
       },
       "SearchSupport": {
         "title": "Search Support",

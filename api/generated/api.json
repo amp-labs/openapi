@@ -18071,7 +18071,6 @@
                         "default": "api:create-installation"
                       },
                       "content": {
-                        "description": "The content of the config.",
                         "title": "Config Content",
                         "allOf": [
                           {
@@ -19836,7 +19835,8 @@
                               }
                             }
                           }
-                        ]
+                        ],
+                        "description": "The content of the config."
                       }
                     },
                     "description": "The config of the installation."
@@ -51176,13 +51176,20 @@
                                 "title": "Supported Operators for Search Action",
                                 "type": "object",
                                 "required": [
-                                  "equals"
+                                  "equals",
+                                  "includes"
                                 ],
                                 "properties": {
                                   "equals": {
-                                    "type": "boolean"
+                                    "type": "boolean",
+                                    "description": "Whether the connector supports the equality operator."
+                                  },
+                                  "includes": {
+                                    "type": "boolean",
+                                    "description": "Whether the connector supports the set membership operator."
                                   }
-                                }
+                                },
+                                "additionalProperties": false
                               }
                             }
                           }
@@ -51511,13 +51518,20 @@
                                       "title": "Supported Operators for Search Action",
                                       "type": "object",
                                       "required": [
-                                        "equals"
+                                        "equals",
+                                        "includes"
                                       ],
                                       "properties": {
                                         "equals": {
-                                          "type": "boolean"
+                                          "type": "boolean",
+                                          "description": "Whether the connector supports the equality operator."
+                                        },
+                                        "includes": {
+                                          "type": "boolean",
+                                          "description": "Whether the connector supports the set membership operator."
                                         }
-                                      }
+                                      },
+                                      "additionalProperties": false
                                     }
                                   }
                                 }
@@ -52744,13 +52758,20 @@
                               "title": "Supported Operators for Search Action",
                               "type": "object",
                               "required": [
-                                "equals"
+                                "equals",
+                                "includes"
                               ],
                               "properties": {
                                 "equals": {
-                                  "type": "boolean"
+                                  "type": "boolean",
+                                  "description": "Whether the connector supports the equality operator."
+                                },
+                                "includes": {
+                                  "type": "boolean",
+                                  "description": "Whether the connector supports the set membership operator."
                                 }
-                              }
+                              },
+                              "additionalProperties": false
                             }
                           }
                         }
@@ -53079,13 +53100,20 @@
                                     "title": "Supported Operators for Search Action",
                                     "type": "object",
                                     "required": [
-                                      "equals"
+                                      "equals",
+                                      "includes"
                                     ],
                                     "properties": {
                                       "equals": {
-                                        "type": "boolean"
+                                        "type": "boolean",
+                                        "description": "Whether the connector supports the equality operator."
+                                      },
+                                      "includes": {
+                                        "type": "boolean",
+                                        "description": "Whether the connector supports the set membership operator."
                                       }
-                                    }
+                                    },
+                                    "additionalProperties": false
                                   }
                                 }
                               }
