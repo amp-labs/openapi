@@ -1,13 +1,13 @@
 {
   "dependencies": {
-    "@apidevtools/json-schema-ref-parser": "^16.1.1",
+    "@apidevtools/json-schema-ref-parser": "^16.1.4",
     "@apidevtools/swagger-parser": "^13.1.0"
   },
   "devDependencies": {
-    "@redocly/openapi-core": "^2.92.0",
+    "@redocly/openapi-core": "^2.95.1",
     "@types/node": "^26.6.12",
     "husky": "^9.0.11",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "scripts": {
     "gen:json": "npx tsx scripts/generate-json.ts",
