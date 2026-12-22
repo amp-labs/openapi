@@ -9,15 +9,15 @@ importers:
   .:
     dependencies:
       '@apidevtools/json-schema-ref-parser':
-        specifier: ^16.1.4
-        version: 16.1.4(@types/json-schema@7.0.15)
+        specifier: ^16.1.8
+        version: 16.1.8(@types/json-schema@7.0.15)
       '@apidevtools/swagger-parser':
         specifier: ^13.1.0
         version: 13.1.0(openapi-types@12.1.3)
     devDependencies:
       '@redocly/openapi-core':
-        specifier: ^2.95.1
-        version: 2.95.1
+        specifier: ^2.97.0
+        version: 2.97.0
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -30,8 +30,8 @@ importers:
 
 packages:
 
-  '@apidevtools/json-schema-ref-parser@16.1.4':
-    resolution: {integrity: sha512-Mu11itAa3lGZloZgEkTXjffNbMpvy6J0kdAyWPTs1n2ufw6k2eqzQkUfj2Yr6vFDgl9DDd4MZm50QaY/bxPzWQ==}
+  '@apidevtools/json-schema-ref-parser@16.1.8':
+    resolution: {integrity: sha512-HkDSHhDEe09zbW4nFr+Aky/6M0F20k9233yWRv3tfs+F4DJq/FwVyvVzVAcrHnpq5Np511fTLafUCy7gyf+p2Q==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
       '@types/json-schema': ^7.0.15
@@ -56,11 +56,11 @@ packages:
   '@redocly/ajv@8.18.3':
     resolution: {integrity: sha512-l42u0of3hY98sN2A+M4qTX1O/KrpgGH32Hu9kP2GtHyD5Dfqq86PKFLe5dwaD8DEnNmlOlll2BAmeEtf0DaySg==}
 
-  '@redocly/config@0.90.0':
-    resolution: {integrity: sha512-4AtSj4n5ABzwSoqge6+ODz/+aZmJYH1qxEJ9M8YLuyN54gp0vD2yXfCwMG4k6/eX7olUGwhMl3UEFUxpztBMDg==}
+  '@redocly/config@0.91.1':
+    resolution: {integrity: sha512-sIl0BRxuwZkZhxyML60hIuTquSigvxgoQE0IbSNwyx6N0j53C5Imr2BpMDtVNqMn8vl51feZ453V07PBvSjAoA==}
 
-  '@redocly/openapi-core@2.95.1':
-    resolution: {integrity: sha512-kOk6PV9cy2s88dDTZlAUfYruFk2c1van1hgnsV6/daPzTHca//LSp5vfvtP2eKsRE+SoZvk/meuZYDwmbGyIfA==}
+  '@redocly/openapi-core@2.97.0':
+    resolution: {integrity: sha512-3sI8IB3TOY9lj+M48spe13B8B1KHLmhrnoGIL21CQJhd5T7dtBsEY4jw3KT/Z5tiyVgxVUFPBweMHResXVk/4w==}
     engines: {node: '>=22.13.0', npm: '>=10'}
 
   '@types/json-schema@7.0.15':
@@ -288,7 +288,7 @@ packages:
 
 snapshots:
 
-  '@apidevtools/json-schema-ref-parser@16.1.4(@types/json-schema@7.0.15)':
+  '@apidevtools/json-schema-ref-parser@16.1.8(@types/json-schema@7.0.15)':
     dependencies:
       '@types/json-schema': 7.0.15
       js-yaml: 5.6.0
@@ -299,7 +299,7 @@ snapshots:
 
   '@apidevtools/swagger-parser@13.1.0(openapi-types@12.1.3)':
     dependencies:
-      '@apidevtools/json-schema-ref-parser': 16.1.4(@types/json-schema@7.0.15)
+      '@apidevtools/json-schema-ref-parser': 16.1.8(@types/json-schema@7.0.15)
       '@apidevtools/openapi-schemas': 2.1.0
       '@apidevtools/swagger-methods': 3.0.2
       '@types/json-schema': 7.0.15
@@ -317,14 +317,14 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  '@redocly/config@0.90.0':
+  '@redocly/config@0.91.1':
     dependencies:
       picomatch: 4.0.7
 
-  '@redocly/openapi-core@2.95.1':
+  '@redocly/openapi-core@2.97.0':
     dependencies:
       '@redocly/ajv': 8.18.3
-      '@redocly/config': 0.90.0
+      '@redocly/config': 0.91.1
       ajv: '@redocly/ajv@8.18.3'
       ajv-formats: 3.0.1
       colorette: 2.0.20
