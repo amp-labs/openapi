@@ -61,7 +61,8 @@ paths:
                   type: string
                   description:
                     ID of the provider app, returned from the [Create Provider App endpoint](https://docs.ampersand.ai/reference/provider-app/create-a-new-provider-app).
-                    If omitted, the default provider app that was set up on the Ampersand Dashboard is assumed.
+                    If omitted, the project's default provider app for this provider (the one with `isDefault` set to true) is used.
+                    If the project has no default provider app for this provider, providerAppId is required.
                   example: 32356abe-d2fd-49c7-9030-abdcbc6456d4
                 enableCSRFProtection:
                   type: boolean
@@ -467,12 +468,25 @@ paths:
               properties:
                 externalRef:
                   type: string
-                  description: The ID used by the provider to identify the app (optional).
+                  description:
+                    Your own identifier for this provider app (optional), for example the ID of the customer it belongs to.
+                    Must be unique among the project's provider apps for the same provider.
                   example: external-id-123
                 provider:
                   type: string
                   description: The SaaS provider that this app connects to.
                   example: salesforce
+                isDefault:
+                  type: boolean
+                  description: |
+                    Whether this is the project's default provider app for this provider (optional). A project can have
+                    several provider apps for the same provider, and at most one of them is the default. A connection
+                    uses the default app unless a providerAppId is passed when the connection is created.
+
+                    - If omitted, the app becomes the default when the project has no default app for this provider yet, and is not the default otherwise.
+                    - If true and the project already has a default app for this provider, the request fails with 409. To change the default, use the Update Provider App endpoint.
+                    - If false, the app is not the default, even when the project has no default app for this provider.
+                  example: false
                 clientId:
                   type: string
                   description: The OAuth client ID for this app.
@@ -511,6 +525,14 @@ paths:
             application/problem+json:
               schema:
                 $ref: "../problem/problem.yaml#/components/schemas/InputValidationProblem"
+        409:
+          description:
+            Conflict - isDefault is true but the project already has a default provider app for this provider,
+            or another provider app for this provider already uses this externalRef.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
         default:
           description: Error
           content:
@@ -593,6 +615,7 @@ paths:
                     - provider
                     - scopes
                     - metadata
+                    - isDefault
                   example: ["externalRef", "clientId"]
                 providerApp:
                   type: object
@@ -600,13 +623,23 @@ paths:
                     externalRef:
                       type: string
                       description:
-                        The ID used by the provider to identify the app
-                        (optional).
+                        Your own identifier for this provider app (optional), for example the ID of the customer it belongs to.
+                        Must be unique among the project's provider apps for the same provider.
                       example: external-id-123
                     provider:
                       type: string
                       description: The SaaS provider that this app connects to.
                       example: salesforce
+                    isDefault:
+                      type: boolean
+                      description: |
+                        Whether this is the project's default provider app for this provider.
+
+                        - Setting it to true makes this app the default. The previous default app, if any, stops being the default in the same update.
+                        - Setting it to false on the default app leaves the project with no default app for this provider. Connections created after that must pass a providerAppId.
+
+                        Existing connections keep using the provider app they were created with either way.
+                      example: true
                     clientId:
                       type: string
                       description: The OAuth client ID for this app.
@@ -642,6 +675,14 @@ paths:
             application/problem+json:
               schema:
                 $ref: "../problem/problem.yaml#/components/schemas/InputValidationProblem"
+        409:
+          description:
+            Conflict - another provider app for this provider already uses this externalRef, or the update
+            would give the project two default provider apps for the same provider.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
         default:
           description: Error
           content:
@@ -5332,7 +5373,9 @@ components:
           $ref: "#/components/schemas/ProviderMetadata"
         providerAppId:
           type: string
-          description: ID of the provider app. If omitted, the default provider app set up on the Dashboard is assumed.
+          description:
+            ID of the provider app. If omitted, the project's default provider app for this provider (the one with `isDefault` set to true) is used.
+            If the project has no default provider app for this provider, providerAppId is required.
           example: 32356abe-d2fd-49c7-9030-abdcbc6456d4
         customAuth:
           type: object
@@ -5813,6 +5856,7 @@ components:
         - clientId
         - createTime
         - id
+        - isDefault
         - projectId
         - provider
       type: object
@@ -5827,12 +5871,20 @@ components:
           example: project-456
         externalRef:
           type: string
-          description: The ID used by the provider to identify the app (optional).
+          description:
+            Your own identifier for this provider app (optional), for example the ID of the customer it belongs to.
+            Unique among the project's provider apps for the same provider.
           example: external-id-123
         provider:
           type: string
           description: The SaaS provider that this app connects to.
           example: salesforce
+        isDefault:
+          type: boolean
+          description:
+            Whether this is the project's default provider app for this provider. A connection uses the default app
+            unless a providerAppId is passed when the connection is created.
+          example: true
         clientId:
           type: string
           description: The OAuth client ID for this app.
