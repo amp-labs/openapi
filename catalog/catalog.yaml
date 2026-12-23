@@ -73,9 +73,15 @@ components:
       type: object
       required: 
         - equals
+        - includes
       properties:
         equals:
           type: boolean
+          description: Whether the connector supports the equality operator.
+        includes:
+          type: boolean
+          description: Whether the connector supports the set membership operator.
+      additionalProperties: false
 
 
     BulkWriteSupport:
