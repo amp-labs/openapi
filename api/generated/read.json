@@ -519,6 +519,935 @@
         }
       }
     },
+    "/projects/{projectIdOrName}/integrations/{integrationId}/objects/{objectName}:getByKeys": {
+      "post": {
+        "summary": "Get records by IDs",
+        "description": "Fetches up to 100 records by ID from a SaaS instance and returns them in the response. The installation's selected fields and field mappings for the object are applied. The response is 200 even when some or all of the records could not be fetched, so check `success` on each entry in `results`.",
+        "operationId": "getRecordsByIds",
+        "tags": [
+          "Read"
+        ],
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "projectIdOrName",
+            "in": "path",
+            "required": true,
+            "description": "The Ampersand project ID or project name.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "my-project"
+          },
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "description": "The integration ID.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "objectName",
+            "in": "path",
+            "required": true,
+            "description": "The name of the object to fetch records for. It must be enabled in the installation's read config.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "contacts"
+          }
+        ],
+        "requestBody": {
+          "description": "Batch Read Request",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Batch Read Request",
+                "description": "Exactly one of groupRef or installationId must be given.",
+                "required": [
+                  "ids"
+                ],
+                "type": "object",
+                "properties": {
+                  "groupRef": {
+                    "type": "string",
+                    "description": "The ID of the user group whose SaaS instance you'd like to read data from. This is the ID that was provided during installation creation. Cannot be combined with installationId.",
+                    "example": "customer-123"
+                  },
+                  "installationId": {
+                    "type": "string",
+                    "description": "The Ampersand installation ID. Cannot be combined with groupRef."
+                  },
+                  "ids": {
+                    "type": "array",
+                    "description": "The IDs of the records to fetch. Duplicate IDs are rejected.",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "example": [
+                      "5ca3445e-5f54-42a6-865e-afbc4da167eb",
+                      "0c3fd53f-4516-4cb6-b3b4-8596901f44f3"
+                    ]
+                  },
+                  "additionalFields": {
+                    "type": "array",
+                    "description": "Provider field names to fetch in addition to the fields selected in the installation's read config. They are returned unmapped in `fields`.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "jobTitle"
+                    ]
+                  },
+                  "idField": {
+                    "type": "string",
+                    "description": "The name of the provider field that the values in ids are matched against.",
+                    "default": "id"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "One entry in `results` for each requested ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Batch Read Response",
+                  "type": "object",
+                  "required": [
+                    "operationId",
+                    "results",
+                    "successCount",
+                    "failureCount"
+                  ],
+                  "properties": {
+                    "operationId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "The operation ID.",
+                      "example": "3efc0f0f-4bb9-498f-996c-9893d98ca4b5"
+                    },
+                    "results": {
+                      "type": "array",
+                      "description": "One entry for each requested ID.",
+                      "items": {
+                        "title": "Batch Read Record Result",
+                        "type": "object",
+                        "description": "The result for one requested ID. A fetched record has data. A record that was not fetched has error, unless the response has a top-level error that applies to the whole batch.",
+                        "required": [
+                          "recordId",
+                          "success"
+                        ],
+                        "properties": {
+                          "recordId": {
+                            "type": "string",
+                            "description": "The record ID, as sent in the request.",
+                            "example": "5ca3445e-5f54-42a6-865e-afbc4da167eb"
+                          },
+                          "success": {
+                            "type": "boolean",
+                            "description": "Whether the record was fetched."
+                          },
+                          "data": {
+                            "title": "Result Entry",
+                            "type": "object",
+                            "description": "Each ResultEntry corresponds with a record in the SaaS provider (e.g. a Salesforce Account).",
+                            "properties": {
+                              "fields": {
+                                "type": "object",
+                                "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                                "x-go-type-skip-optional-pointer": true
+                              },
+                              "mappedFields": {
+                                "type": "object",
+                                "description": "A key-value map of mapped field names to values.",
+                                "x-go-type-skip-optional-pointer": true
+                              },
+                              "associations": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "array",
+                                  "items": {
+                                    "title": "Association",
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "description": "The ID of the associated record.",
+                                        "type": "string",
+                                        "x-go-type-skip-optional-pointer": true
+                                      },
+                                      "objectName": {
+                                        "description": "The name of the associated object.",
+                                        "type": "string",
+                                        "x-go-type-skip-optional-pointer": true
+                                      },
+                                      "rawObjectName": {
+                                        "description": "The name of the associated object as it is used by the SaaS provider API.",
+                                        "type": "string",
+                                        "x-go-type-skip-optional-pointer": true
+                                      },
+                                      "fields": {
+                                        "type": "object",
+                                        "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                                        "additionalProperties": true,
+                                        "x-go-type-skip-optional-pointer": true
+                                      },
+                                      "mappedFields": {
+                                        "type": "object",
+                                        "description": "A key-value map of mapped field names to values.",
+                                        "additionalProperties": true,
+                                        "x-go-type-skip-optional-pointer": true
+                                      },
+                                      "raw": {
+                                        "type": "object",
+                                        "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                                        "additionalProperties": true,
+                                        "x-go-type-skip-optional-pointer": true
+                                      },
+                                      "providerAssociationMetadata": {
+                                        "type": "object",
+                                        "description": "Provider-specific metadata about the association type (e.g. HubSpot association category, typeId, and label).",
+                                        "additionalProperties": true,
+                                        "x-go-type-skip-optional-pointer": true
+                                      }
+                                    }
+                                  }
+                                },
+                                "description": "A key-value map of association names to lists of associated record IDs.",
+                                "x-go-type-skip-optional-pointer": true
+                              },
+                              "raw": {
+                                "type": "object",
+                                "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                                "additionalProperties": true,
+                                "x-go-type-skip-optional-pointer": true
+                              },
+                              "rawEvent": {
+                                "type": "object",
+                                "description": "The raw event data from the SaaS provider. For providers that support webhooks, this is the raw webhook payload",
+                                "additionalProperties": true,
+                                "x-go-type-skip-optional-pointer": true
+                              },
+                              "fromRecord": {
+                                "title": "Associated Object",
+                                "type": "object",
+                                "description": "An associated object that is attached to the association event in the webhook message.",
+                                "required": [
+                                  "id"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "description": "The ID of the associated record.",
+                                    "type": "string",
+                                    "x-go-type-skip-optional-pointer": true
+                                  },
+                                  "objectName": {
+                                    "description": "The name of the object. If there is a mapping for this object, this is the mapped name. Otherwise, it is the name used by the SaaS provider API.",
+                                    "type": "string",
+                                    "x-go-type-skip-optional-pointer": true
+                                  },
+                                  "rawObjectName": {
+                                    "description": "If there is a mapping for this object, this is the name used by the SaaS provider API.",
+                                    "type": "string",
+                                    "x-go-type-skip-optional-pointer": true
+                                  },
+                                  "fields": {
+                                    "type": "object",
+                                    "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                                    "additionalProperties": true,
+                                    "x-go-type-skip-optional-pointer": true
+                                  },
+                                  "mappedFields": {
+                                    "type": "object",
+                                    "description": "A key-value map of mapped field names to values.",
+                                    "additionalProperties": true,
+                                    "x-go-type-skip-optional-pointer": true
+                                  },
+                                  "raw": {
+                                    "type": "object",
+                                    "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                                    "additionalProperties": true,
+                                    "x-go-type-skip-optional-pointer": true
+                                  }
+                                }
+                              },
+                              "toRecord": {
+                                "title": "Associated Object",
+                                "type": "object",
+                                "description": "An associated object that is attached to the association event in the webhook message.",
+                                "required": [
+                                  "id"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "description": "The ID of the associated record.",
+                                    "type": "string",
+                                    "x-go-type-skip-optional-pointer": true
+                                  },
+                                  "objectName": {
+                                    "description": "The name of the object. If there is a mapping for this object, this is the mapped name. Otherwise, it is the name used by the SaaS provider API.",
+                                    "type": "string",
+                                    "x-go-type-skip-optional-pointer": true
+                                  },
+                                  "rawObjectName": {
+                                    "description": "If there is a mapping for this object, this is the name used by the SaaS provider API.",
+                                    "type": "string",
+                                    "x-go-type-skip-optional-pointer": true
+                                  },
+                                  "fields": {
+                                    "type": "object",
+                                    "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                                    "additionalProperties": true,
+                                    "x-go-type-skip-optional-pointer": true
+                                  },
+                                  "mappedFields": {
+                                    "type": "object",
+                                    "description": "A key-value map of mapped field names to values.",
+                                    "additionalProperties": true,
+                                    "x-go-type-skip-optional-pointer": true
+                                  },
+                                  "raw": {
+                                    "type": "object",
+                                    "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                                    "additionalProperties": true,
+                                    "x-go-type-skip-optional-pointer": true
+                                  }
+                                }
+                              },
+                              "subscribeEventType": {
+                                "description": "The type of event that triggered the message, this is normalized across all providers.",
+                                "type": "string",
+                                "enum": [
+                                  "create",
+                                  "update",
+                                  "associationUpdate",
+                                  "delete",
+                                  "other"
+                                ],
+                                "x-enumNames": [
+                                  "CreateEventType",
+                                  "UpdateEventType",
+                                  "UpdateAssociationEventType",
+                                  "DeleteEventType",
+                                  "OtherEventType"
+                                ]
+                              },
+                              "providerEventType": {
+                                "description": "The type of event that triggered the message, as defined by the SaaS provider.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "The ID of the record. this field will be populated in case of delete event.",
+                                "type": "string"
+                              },
+                              "fieldsUpdated": {
+                                "description": "A list of field names that were updated.",
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
+                          "error": {
+                            "title": "Batch Read Error",
+                            "type": "object",
+                            "description": "Why records could not be fetched. On an entry in results it applies to that record. At the top level of the response it applies to the whole batch, and the entries in results have no error of their own.",
+                            "required": [
+                              "errorType",
+                              "message",
+                              "rawError"
+                            ],
+                            "properties": {
+                              "errorType": {
+                                "type": "string",
+                                "description": "Ampersand's classification of the error.",
+                                "enum": [
+                                  "INVALID_CREDENTIAL",
+                                  "RATE_LIMITED",
+                                  "PROVIDER_ERROR"
+                                ],
+                                "example": "PROVIDER_ERROR"
+                              },
+                              "message": {
+                                "type": "string",
+                                "description": "Ampersand's explanation of the error.",
+                                "example": "the provider returned an error for this record"
+                              },
+                              "rawError": {
+                                "type": "string",
+                                "description": "The text of the underlying error, such as the provider's HTTP status and response body.",
+                                "example": "HTTP status 500: server error: {\"message\":\"internal error\"}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "successCount": {
+                      "type": "integer",
+                      "description": "The number of entries in results with success set to true.",
+                      "example": 1
+                    },
+                    "failureCount": {
+                      "type": "integer",
+                      "description": "The number of entries in results with success set to false.",
+                      "example": 1
+                    },
+                    "error": {
+                      "title": "Batch Read Error",
+                      "type": "object",
+                      "description": "Why records could not be fetched. On an entry in results it applies to that record. At the top level of the response it applies to the whole batch, and the entries in results have no error of their own.",
+                      "required": [
+                        "errorType",
+                        "message",
+                        "rawError"
+                      ],
+                      "properties": {
+                        "errorType": {
+                          "type": "string",
+                          "description": "Ampersand's classification of the error.",
+                          "enum": [
+                            "INVALID_CREDENTIAL",
+                            "RATE_LIMITED",
+                            "PROVIDER_ERROR"
+                          ],
+                          "example": "PROVIDER_ERROR"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Ampersand's explanation of the error.",
+                          "example": "the provider returned an error for this record"
+                        },
+                        "rawError": {
+                          "type": "string",
+                          "description": "The text of the underlying error, such as the provider's HTTP status and response body.",
+                          "example": "HTTP status 500: server error: {\"message\":\"internal error\"}"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "some-failed": {
+                    "summary": "Some records fetched, some failed",
+                    "value": {
+                      "operationId": "3efc0f0f-4bb9-498f-996c-9893d98ca4b5",
+                      "results": [
+                        {
+                          "recordId": "5ca3445e-5f54-42a6-865e-afbc4da167eb",
+                          "success": true,
+                          "data": {
+                            "id": "5ca3445e-5f54-42a6-865e-afbc4da167eb",
+                            "fields": {
+                              "firstname": "Ada"
+                            },
+                            "mappedFields": {
+                              "phone": "+1 555 0100",
+                              "email": "ada@example.com"
+                            },
+                            "raw": {
+                              "id": "5ca3445e-5f54-42a6-865e-afbc4da167eb",
+                              "firstname": "Ada",
+                              "mobile_phone": "+1 555 0100",
+                              "email_address": "ada@example.com"
+                            }
+                          }
+                        },
+                        {
+                          "recordId": "0c3fd53f-4516-4cb6-b3b4-8596901f44f3",
+                          "success": false,
+                          "error": {
+                            "errorType": "PROVIDER_ERROR",
+                            "message": "the provider returned an error for this record",
+                            "rawError": "HTTP status 500: server error: {\"message\":\"internal error\"}"
+                          }
+                        }
+                      ],
+                      "successCount": 1,
+                      "failureCount": 1
+                    }
+                  },
+                  "every-record-failed": {
+                    "summary": "Every record failed with its own error",
+                    "value": {
+                      "operationId": "3efc0f0f-4bb9-498f-996c-9893d98ca4b5",
+                      "results": [
+                        {
+                          "recordId": "5ca3445e-5f54-42a6-865e-afbc4da167eb",
+                          "success": false,
+                          "error": {
+                            "errorType": "RATE_LIMITED",
+                            "message": "the provider rate-limited the request for this record",
+                            "rawError": "HTTP status 429: retryable error: {\"message\":\"rate limit\"}"
+                          }
+                        },
+                        {
+                          "recordId": "0c3fd53f-4516-4cb6-b3b4-8596901f44f3",
+                          "success": false,
+                          "error": {
+                            "errorType": "PROVIDER_ERROR",
+                            "message": "the provider returned an error for this record",
+                            "rawError": "HTTP status 500: server error: {\"message\":\"internal error\"}"
+                          }
+                        }
+                      ],
+                      "successCount": 0,
+                      "failureCount": 2
+                    }
+                  },
+                  "whole-batch-failed": {
+                    "summary": "One error for the whole batch",
+                    "value": {
+                      "operationId": "3efc0f0f-4bb9-498f-996c-9893d98ca4b5",
+                      "results": [
+                        {
+                          "recordId": "5ca3445e-5f54-42a6-865e-afbc4da167eb",
+                          "success": false
+                        },
+                        {
+                          "recordId": "0c3fd53f-4516-4cb6-b3b4-8596901f44f3",
+                          "success": false
+                        }
+                      ],
+                      "successCount": 0,
+                      "failureCount": 2,
+                      "error": {
+                        "errorType": "INVALID_CREDENTIAL",
+                        "message": "credentials marked as invalid for user XXX",
+                        "rawError": "HTTP status 401: access token invalid: {\"message\":\"unauthorized\"}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request. For example, neither or both of `groupRef` and `installationId` were given, `ids` is empty, has more than 100 entries or has duplicates, the object is not enabled in the installation's read config, or the provider does not support fetching this object by ID.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "title": "API Problem",
+                  "type": "object",
+                  "allOf": [
+                    {
+                      "title": "Problem",
+                      "description": "A Problem Details object (RFC 9457).\n\nAdditional properties specific to the problem type may be present.\n",
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "An absolute URI that identifies the problem type",
+                          "default": "about:blank"
+                        },
+                        "href": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "An absolute URI that, when dereferenced, provides human-readable documentation for the problem type (e.g. using HTML)."
+                        },
+                        "title": {
+                          "type": "string",
+                          "description": "A short summary of the problem type. Written in English and readable for engineers (usually not suited for non technical stakeholders and not localized).",
+                          "example": "Service Unavailable"
+                        },
+                        "status": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The HTTP status code generated by the origin server for this occurrence of the problem.",
+                          "minimum": 400,
+                          "maximum": 600,
+                          "exclusiveMaximum": true,
+                          "example": 503
+                        },
+                        "detail": {
+                          "type": "string",
+                          "description": "A human-readable explanation specific to this occurrence of the problem"
+                        },
+                        "instance": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "An absolute URI that identifies the specific occurrence of the problem. It may or may not yield further information if dereferenced."
+                        }
+                      },
+                      "example": {
+                        "type": "urn:problem-type:exampleOrganization:exampleProblem",
+                        "href": "https://www.belgif.be/specification/rest/api-guide/#standardized-problem-types",
+                        "title": "Description of the type of problem that occurred",
+                        "status": 400,
+                        "detail": "Description of specific occurrence of the problem",
+                        "instance": "urn:uuid:123e4567-e89b-12d3-a456-426614174000"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "subsystem": {
+                      "type": "string",
+                      "description": "The subsystem that generated the problem",
+                      "example": "api"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "The time the problem occurred, formatted as RFC-3339",
+                      "example": "2024-04-22T18:55:28.456076Z"
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "description": "A unique identifier for the request, useful for debugging",
+                      "example": "89eb1ffb-2a54-4105-aaae-7bf990f1aa69#87715"
+                    },
+                    "causes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "A brief description of something which caused the problem",
+                        "example": "database connection failed"
+                      },
+                      "example": [
+                        "database connection failed",
+                        "database query failed",
+                        "unable to fetch user"
+                      ],
+                      "description": "A list of problems that caused this problem. This can be used to represent multiple\nroot causes. There is no guaranteed ordering of the causes.\n"
+                    },
+                    "remedy": {
+                      "type": "string",
+                      "description": "A brief description of how to resolve the problem",
+                      "example": "Shorten your input to be under 100 characters"
+                    },
+                    "supportEmail": {
+                      "type": "string",
+                      "format": "email",
+                      "description": "An email address to contact for support",
+                      "example": "support@withampersand.com"
+                    },
+                    "supportPhone": {
+                      "type": "string",
+                      "description": "A phone number to contact for support",
+                      "example": "+1-555-555-5555"
+                    },
+                    "supportUrl": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "A URL to contact for support",
+                      "example": "mailto:support@withampersand.com"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "description": "Whether the request can be retried",
+                      "example": false
+                    },
+                    "retryAfter": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "A timestamp after which the request can be retried, formatted as RFC-3339",
+                      "example": "2024-04-22T18:55:28.456076Z"
+                    },
+                    "context": {
+                      "type": "object",
+                      "description": "Additional context for the problem",
+                      "additionalProperties": true,
+                      "example": {
+                        "name": "Rick Sanchez"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No installation found for the given `groupRef` or `installationId`.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "title": "API Problem",
+                  "type": "object",
+                  "allOf": [
+                    {
+                      "title": "Problem",
+                      "description": "A Problem Details object (RFC 9457).\n\nAdditional properties specific to the problem type may be present.\n",
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "An absolute URI that identifies the problem type",
+                          "default": "about:blank"
+                        },
+                        "href": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "An absolute URI that, when dereferenced, provides human-readable documentation for the problem type (e.g. using HTML)."
+                        },
+                        "title": {
+                          "type": "string",
+                          "description": "A short summary of the problem type. Written in English and readable for engineers (usually not suited for non technical stakeholders and not localized).",
+                          "example": "Service Unavailable"
+                        },
+                        "status": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The HTTP status code generated by the origin server for this occurrence of the problem.",
+                          "minimum": 400,
+                          "maximum": 600,
+                          "exclusiveMaximum": true,
+                          "example": 503
+                        },
+                        "detail": {
+                          "type": "string",
+                          "description": "A human-readable explanation specific to this occurrence of the problem"
+                        },
+                        "instance": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "An absolute URI that identifies the specific occurrence of the problem. It may or may not yield further information if dereferenced."
+                        }
+                      },
+                      "example": {
+                        "type": "urn:problem-type:exampleOrganization:exampleProblem",
+                        "href": "https://www.belgif.be/specification/rest/api-guide/#standardized-problem-types",
+                        "title": "Description of the type of problem that occurred",
+                        "status": 400,
+                        "detail": "Description of specific occurrence of the problem",
+                        "instance": "urn:uuid:123e4567-e89b-12d3-a456-426614174000"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "subsystem": {
+                      "type": "string",
+                      "description": "The subsystem that generated the problem",
+                      "example": "api"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "The time the problem occurred, formatted as RFC-3339",
+                      "example": "2024-04-22T18:55:28.456076Z"
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "description": "A unique identifier for the request, useful for debugging",
+                      "example": "89eb1ffb-2a54-4105-aaae-7bf990f1aa69#87715"
+                    },
+                    "causes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "A brief description of something which caused the problem",
+                        "example": "database connection failed"
+                      },
+                      "example": [
+                        "database connection failed",
+                        "database query failed",
+                        "unable to fetch user"
+                      ],
+                      "description": "A list of problems that caused this problem. This can be used to represent multiple\nroot causes. There is no guaranteed ordering of the causes.\n"
+                    },
+                    "remedy": {
+                      "type": "string",
+                      "description": "A brief description of how to resolve the problem",
+                      "example": "Shorten your input to be under 100 characters"
+                    },
+                    "supportEmail": {
+                      "type": "string",
+                      "format": "email",
+                      "description": "An email address to contact for support",
+                      "example": "support@withampersand.com"
+                    },
+                    "supportPhone": {
+                      "type": "string",
+                      "description": "A phone number to contact for support",
+                      "example": "+1-555-555-5555"
+                    },
+                    "supportUrl": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "A URL to contact for support",
+                      "example": "mailto:support@withampersand.com"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "description": "Whether the request can be retried",
+                      "example": false
+                    },
+                    "retryAfter": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "A timestamp after which the request can be retried, formatted as RFC-3339",
+                      "example": "2024-04-22T18:55:28.456076Z"
+                    },
+                    "context": {
+                      "type": "object",
+                      "description": "Additional context for the problem",
+                      "additionalProperties": true,
+                      "example": {
+                        "name": "Rick Sanchez"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "title": "API Problem",
+                  "type": "object",
+                  "allOf": [
+                    {
+                      "title": "Problem",
+                      "description": "A Problem Details object (RFC 9457).\n\nAdditional properties specific to the problem type may be present.\n",
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "An absolute URI that identifies the problem type",
+                          "default": "about:blank"
+                        },
+                        "href": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "An absolute URI that, when dereferenced, provides human-readable documentation for the problem type (e.g. using HTML)."
+                        },
+                        "title": {
+                          "type": "string",
+                          "description": "A short summary of the problem type. Written in English and readable for engineers (usually not suited for non technical stakeholders and not localized).",
+                          "example": "Service Unavailable"
+                        },
+                        "status": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The HTTP status code generated by the origin server for this occurrence of the problem.",
+                          "minimum": 400,
+                          "maximum": 600,
+                          "exclusiveMaximum": true,
+                          "example": 503
+                        },
+                        "detail": {
+                          "type": "string",
+                          "description": "A human-readable explanation specific to this occurrence of the problem"
+                        },
+                        "instance": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "An absolute URI that identifies the specific occurrence of the problem. It may or may not yield further information if dereferenced."
+                        }
+                      },
+                      "example": {
+                        "type": "urn:problem-type:exampleOrganization:exampleProblem",
+                        "href": "https://www.belgif.be/specification/rest/api-guide/#standardized-problem-types",
+                        "title": "Description of the type of problem that occurred",
+                        "status": 400,
+                        "detail": "Description of specific occurrence of the problem",
+                        "instance": "urn:uuid:123e4567-e89b-12d3-a456-426614174000"
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "subsystem": {
+                      "type": "string",
+                      "description": "The subsystem that generated the problem",
+                      "example": "api"
+                    },
+                    "time": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "The time the problem occurred, formatted as RFC-3339",
+                      "example": "2024-04-22T18:55:28.456076Z"
+                    },
+                    "requestId": {
+                      "type": "string",
+                      "description": "A unique identifier for the request, useful for debugging",
+                      "example": "89eb1ffb-2a54-4105-aaae-7bf990f1aa69#87715"
+                    },
+                    "causes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "A brief description of something which caused the problem",
+                        "example": "database connection failed"
+                      },
+                      "example": [
+                        "database connection failed",
+                        "database query failed",
+                        "unable to fetch user"
+                      ],
+                      "description": "A list of problems that caused this problem. This can be used to represent multiple\nroot causes. There is no guaranteed ordering of the causes.\n"
+                    },
+                    "remedy": {
+                      "type": "string",
+                      "description": "A brief description of how to resolve the problem",
+                      "example": "Shorten your input to be under 100 characters"
+                    },
+                    "supportEmail": {
+                      "type": "string",
+                      "format": "email",
+                      "description": "An email address to contact for support",
+                      "example": "support@withampersand.com"
+                    },
+                    "supportPhone": {
+                      "type": "string",
+                      "description": "A phone number to contact for support",
+                      "example": "+1-555-555-5555"
+                    },
+                    "supportUrl": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "A URL to contact for support",
+                      "example": "mailto:support@withampersand.com"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "description": "Whether the request can be retried",
+                      "example": false
+                    },
+                    "retryAfter": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "A timestamp after which the request can be retried, formatted as RFC-3339",
+                      "example": "2024-04-22T18:55:28.456076Z"
+                    },
+                    "context": {
+                      "type": "object",
+                      "description": "Additional context for the problem",
+                      "additionalProperties": true,
+                      "example": {
+                        "name": "Rick Sanchez"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/projects/{projectIdOrName}/integrations/{integrationId}/installations/{installationId}:pause": {
       "post": {
         "summary": "Pause reads for an installation",
@@ -2105,6 +3034,657 @@
             "type": "string",
             "description": "The operation ID",
             "example": "60deaf48-3856-4a2b-bfd4-3de85125eca8"
+          }
+        }
+      },
+      "BatchReadRequest": {
+        "title": "Batch Read Request",
+        "description": "Exactly one of groupRef or installationId must be given.",
+        "required": [
+          "ids"
+        ],
+        "type": "object",
+        "properties": {
+          "groupRef": {
+            "type": "string",
+            "description": "The ID of the user group whose SaaS instance you'd like to read data from. This is the ID that was provided during installation creation. Cannot be combined with installationId.",
+            "example": "customer-123"
+          },
+          "installationId": {
+            "type": "string",
+            "description": "The Ampersand installation ID. Cannot be combined with groupRef."
+          },
+          "ids": {
+            "type": "array",
+            "description": "The IDs of the records to fetch. Duplicate IDs are rejected.",
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "example": [
+              "5ca3445e-5f54-42a6-865e-afbc4da167eb",
+              "0c3fd53f-4516-4cb6-b3b4-8596901f44f3"
+            ]
+          },
+          "additionalFields": {
+            "type": "array",
+            "description": "Provider field names to fetch in addition to the fields selected in the installation's read config. They are returned unmapped in `fields`.",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "jobTitle"
+            ]
+          },
+          "idField": {
+            "type": "string",
+            "description": "The name of the provider field that the values in ids are matched against.",
+            "default": "id"
+          }
+        }
+      },
+      "BatchReadResponse": {
+        "title": "Batch Read Response",
+        "type": "object",
+        "required": [
+          "operationId",
+          "results",
+          "successCount",
+          "failureCount"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The operation ID.",
+            "example": "3efc0f0f-4bb9-498f-996c-9893d98ca4b5"
+          },
+          "results": {
+            "type": "array",
+            "description": "One entry for each requested ID.",
+            "items": {
+              "title": "Batch Read Record Result",
+              "type": "object",
+              "description": "The result for one requested ID. A fetched record has data. A record that was not fetched has error, unless the response has a top-level error that applies to the whole batch.",
+              "required": [
+                "recordId",
+                "success"
+              ],
+              "properties": {
+                "recordId": {
+                  "type": "string",
+                  "description": "The record ID, as sent in the request.",
+                  "example": "5ca3445e-5f54-42a6-865e-afbc4da167eb"
+                },
+                "success": {
+                  "type": "boolean",
+                  "description": "Whether the record was fetched."
+                },
+                "data": {
+                  "title": "Result Entry",
+                  "type": "object",
+                  "description": "Each ResultEntry corresponds with a record in the SaaS provider (e.g. a Salesforce Account).",
+                  "properties": {
+                    "fields": {
+                      "type": "object",
+                      "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                      "x-go-type-skip-optional-pointer": true
+                    },
+                    "mappedFields": {
+                      "type": "object",
+                      "description": "A key-value map of mapped field names to values.",
+                      "x-go-type-skip-optional-pointer": true
+                    },
+                    "associations": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "title": "Association",
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "description": "The ID of the associated record.",
+                              "type": "string",
+                              "x-go-type-skip-optional-pointer": true
+                            },
+                            "objectName": {
+                              "description": "The name of the associated object.",
+                              "type": "string",
+                              "x-go-type-skip-optional-pointer": true
+                            },
+                            "rawObjectName": {
+                              "description": "The name of the associated object as it is used by the SaaS provider API.",
+                              "type": "string",
+                              "x-go-type-skip-optional-pointer": true
+                            },
+                            "fields": {
+                              "type": "object",
+                              "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                              "additionalProperties": true,
+                              "x-go-type-skip-optional-pointer": true
+                            },
+                            "mappedFields": {
+                              "type": "object",
+                              "description": "A key-value map of mapped field names to values.",
+                              "additionalProperties": true,
+                              "x-go-type-skip-optional-pointer": true
+                            },
+                            "raw": {
+                              "type": "object",
+                              "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                              "additionalProperties": true,
+                              "x-go-type-skip-optional-pointer": true
+                            },
+                            "providerAssociationMetadata": {
+                              "type": "object",
+                              "description": "Provider-specific metadata about the association type (e.g. HubSpot association category, typeId, and label).",
+                              "additionalProperties": true,
+                              "x-go-type-skip-optional-pointer": true
+                            }
+                          }
+                        }
+                      },
+                      "description": "A key-value map of association names to lists of associated record IDs.",
+                      "x-go-type-skip-optional-pointer": true
+                    },
+                    "raw": {
+                      "type": "object",
+                      "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                      "additionalProperties": true,
+                      "x-go-type-skip-optional-pointer": true
+                    },
+                    "rawEvent": {
+                      "type": "object",
+                      "description": "The raw event data from the SaaS provider. For providers that support webhooks, this is the raw webhook payload",
+                      "additionalProperties": true,
+                      "x-go-type-skip-optional-pointer": true
+                    },
+                    "fromRecord": {
+                      "title": "Associated Object",
+                      "type": "object",
+                      "description": "An associated object that is attached to the association event in the webhook message.",
+                      "required": [
+                        "id"
+                      ],
+                      "properties": {
+                        "id": {
+                          "description": "The ID of the associated record.",
+                          "type": "string",
+                          "x-go-type-skip-optional-pointer": true
+                        },
+                        "objectName": {
+                          "description": "The name of the object. If there is a mapping for this object, this is the mapped name. Otherwise, it is the name used by the SaaS provider API.",
+                          "type": "string",
+                          "x-go-type-skip-optional-pointer": true
+                        },
+                        "rawObjectName": {
+                          "description": "If there is a mapping for this object, this is the name used by the SaaS provider API.",
+                          "type": "string",
+                          "x-go-type-skip-optional-pointer": true
+                        },
+                        "fields": {
+                          "type": "object",
+                          "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                          "additionalProperties": true,
+                          "x-go-type-skip-optional-pointer": true
+                        },
+                        "mappedFields": {
+                          "type": "object",
+                          "description": "A key-value map of mapped field names to values.",
+                          "additionalProperties": true,
+                          "x-go-type-skip-optional-pointer": true
+                        },
+                        "raw": {
+                          "type": "object",
+                          "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                          "additionalProperties": true,
+                          "x-go-type-skip-optional-pointer": true
+                        }
+                      }
+                    },
+                    "toRecord": {
+                      "title": "Associated Object",
+                      "type": "object",
+                      "description": "An associated object that is attached to the association event in the webhook message.",
+                      "required": [
+                        "id"
+                      ],
+                      "properties": {
+                        "id": {
+                          "description": "The ID of the associated record.",
+                          "type": "string",
+                          "x-go-type-skip-optional-pointer": true
+                        },
+                        "objectName": {
+                          "description": "The name of the object. If there is a mapping for this object, this is the mapped name. Otherwise, it is the name used by the SaaS provider API.",
+                          "type": "string",
+                          "x-go-type-skip-optional-pointer": true
+                        },
+                        "rawObjectName": {
+                          "description": "If there is a mapping for this object, this is the name used by the SaaS provider API.",
+                          "type": "string",
+                          "x-go-type-skip-optional-pointer": true
+                        },
+                        "fields": {
+                          "type": "object",
+                          "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                          "additionalProperties": true,
+                          "x-go-type-skip-optional-pointer": true
+                        },
+                        "mappedFields": {
+                          "type": "object",
+                          "description": "A key-value map of mapped field names to values.",
+                          "additionalProperties": true,
+                          "x-go-type-skip-optional-pointer": true
+                        },
+                        "raw": {
+                          "type": "object",
+                          "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                          "additionalProperties": true,
+                          "x-go-type-skip-optional-pointer": true
+                        }
+                      }
+                    },
+                    "subscribeEventType": {
+                      "description": "The type of event that triggered the message, this is normalized across all providers.",
+                      "type": "string",
+                      "enum": [
+                        "create",
+                        "update",
+                        "associationUpdate",
+                        "delete",
+                        "other"
+                      ],
+                      "x-enumNames": [
+                        "CreateEventType",
+                        "UpdateEventType",
+                        "UpdateAssociationEventType",
+                        "DeleteEventType",
+                        "OtherEventType"
+                      ]
+                    },
+                    "providerEventType": {
+                      "description": "The type of event that triggered the message, as defined by the SaaS provider.",
+                      "type": "string"
+                    },
+                    "id": {
+                      "description": "The ID of the record. this field will be populated in case of delete event.",
+                      "type": "string"
+                    },
+                    "fieldsUpdated": {
+                      "description": "A list of field names that were updated.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "error": {
+                  "title": "Batch Read Error",
+                  "type": "object",
+                  "description": "Why records could not be fetched. On an entry in results it applies to that record. At the top level of the response it applies to the whole batch, and the entries in results have no error of their own.",
+                  "required": [
+                    "errorType",
+                    "message",
+                    "rawError"
+                  ],
+                  "properties": {
+                    "errorType": {
+                      "type": "string",
+                      "description": "Ampersand's classification of the error.",
+                      "enum": [
+                        "INVALID_CREDENTIAL",
+                        "RATE_LIMITED",
+                        "PROVIDER_ERROR"
+                      ],
+                      "example": "PROVIDER_ERROR"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Ampersand's explanation of the error.",
+                      "example": "the provider returned an error for this record"
+                    },
+                    "rawError": {
+                      "type": "string",
+                      "description": "The text of the underlying error, such as the provider's HTTP status and response body.",
+                      "example": "HTTP status 500: server error: {\"message\":\"internal error\"}"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "successCount": {
+            "type": "integer",
+            "description": "The number of entries in results with success set to true.",
+            "example": 1
+          },
+          "failureCount": {
+            "type": "integer",
+            "description": "The number of entries in results with success set to false.",
+            "example": 1
+          },
+          "error": {
+            "title": "Batch Read Error",
+            "type": "object",
+            "description": "Why records could not be fetched. On an entry in results it applies to that record. At the top level of the response it applies to the whole batch, and the entries in results have no error of their own.",
+            "required": [
+              "errorType",
+              "message",
+              "rawError"
+            ],
+            "properties": {
+              "errorType": {
+                "type": "string",
+                "description": "Ampersand's classification of the error.",
+                "enum": [
+                  "INVALID_CREDENTIAL",
+                  "RATE_LIMITED",
+                  "PROVIDER_ERROR"
+                ],
+                "example": "PROVIDER_ERROR"
+              },
+              "message": {
+                "type": "string",
+                "description": "Ampersand's explanation of the error.",
+                "example": "the provider returned an error for this record"
+              },
+              "rawError": {
+                "type": "string",
+                "description": "The text of the underlying error, such as the provider's HTTP status and response body.",
+                "example": "HTTP status 500: server error: {\"message\":\"internal error\"}"
+              }
+            }
+          }
+        }
+      },
+      "BatchReadRecordResult": {
+        "title": "Batch Read Record Result",
+        "type": "object",
+        "description": "The result for one requested ID. A fetched record has data. A record that was not fetched has error, unless the response has a top-level error that applies to the whole batch.",
+        "required": [
+          "recordId",
+          "success"
+        ],
+        "properties": {
+          "recordId": {
+            "type": "string",
+            "description": "The record ID, as sent in the request.",
+            "example": "5ca3445e-5f54-42a6-865e-afbc4da167eb"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether the record was fetched."
+          },
+          "data": {
+            "title": "Result Entry",
+            "type": "object",
+            "description": "Each ResultEntry corresponds with a record in the SaaS provider (e.g. a Salesforce Account).",
+            "properties": {
+              "fields": {
+                "type": "object",
+                "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                "x-go-type-skip-optional-pointer": true
+              },
+              "mappedFields": {
+                "type": "object",
+                "description": "A key-value map of mapped field names to values.",
+                "x-go-type-skip-optional-pointer": true
+              },
+              "associations": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "title": "Association",
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "description": "The ID of the associated record.",
+                        "type": "string",
+                        "x-go-type-skip-optional-pointer": true
+                      },
+                      "objectName": {
+                        "description": "The name of the associated object.",
+                        "type": "string",
+                        "x-go-type-skip-optional-pointer": true
+                      },
+                      "rawObjectName": {
+                        "description": "The name of the associated object as it is used by the SaaS provider API.",
+                        "type": "string",
+                        "x-go-type-skip-optional-pointer": true
+                      },
+                      "fields": {
+                        "type": "object",
+                        "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                        "additionalProperties": true,
+                        "x-go-type-skip-optional-pointer": true
+                      },
+                      "mappedFields": {
+                        "type": "object",
+                        "description": "A key-value map of mapped field names to values.",
+                        "additionalProperties": true,
+                        "x-go-type-skip-optional-pointer": true
+                      },
+                      "raw": {
+                        "type": "object",
+                        "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                        "additionalProperties": true,
+                        "x-go-type-skip-optional-pointer": true
+                      },
+                      "providerAssociationMetadata": {
+                        "type": "object",
+                        "description": "Provider-specific metadata about the association type (e.g. HubSpot association category, typeId, and label).",
+                        "additionalProperties": true,
+                        "x-go-type-skip-optional-pointer": true
+                      }
+                    }
+                  }
+                },
+                "description": "A key-value map of association names to lists of associated record IDs.",
+                "x-go-type-skip-optional-pointer": true
+              },
+              "raw": {
+                "type": "object",
+                "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                "additionalProperties": true,
+                "x-go-type-skip-optional-pointer": true
+              },
+              "rawEvent": {
+                "type": "object",
+                "description": "The raw event data from the SaaS provider. For providers that support webhooks, this is the raw webhook payload",
+                "additionalProperties": true,
+                "x-go-type-skip-optional-pointer": true
+              },
+              "fromRecord": {
+                "title": "Associated Object",
+                "type": "object",
+                "description": "An associated object that is attached to the association event in the webhook message.",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "description": "The ID of the associated record.",
+                    "type": "string",
+                    "x-go-type-skip-optional-pointer": true
+                  },
+                  "objectName": {
+                    "description": "The name of the object. If there is a mapping for this object, this is the mapped name. Otherwise, it is the name used by the SaaS provider API.",
+                    "type": "string",
+                    "x-go-type-skip-optional-pointer": true
+                  },
+                  "rawObjectName": {
+                    "description": "If there is a mapping for this object, this is the name used by the SaaS provider API.",
+                    "type": "string",
+                    "x-go-type-skip-optional-pointer": true
+                  },
+                  "fields": {
+                    "type": "object",
+                    "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                    "additionalProperties": true,
+                    "x-go-type-skip-optional-pointer": true
+                  },
+                  "mappedFields": {
+                    "type": "object",
+                    "description": "A key-value map of mapped field names to values.",
+                    "additionalProperties": true,
+                    "x-go-type-skip-optional-pointer": true
+                  },
+                  "raw": {
+                    "type": "object",
+                    "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                    "additionalProperties": true,
+                    "x-go-type-skip-optional-pointer": true
+                  }
+                }
+              },
+              "toRecord": {
+                "title": "Associated Object",
+                "type": "object",
+                "description": "An associated object that is attached to the association event in the webhook message.",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "description": "The ID of the associated record.",
+                    "type": "string",
+                    "x-go-type-skip-optional-pointer": true
+                  },
+                  "objectName": {
+                    "description": "The name of the object. If there is a mapping for this object, this is the mapped name. Otherwise, it is the name used by the SaaS provider API.",
+                    "type": "string",
+                    "x-go-type-skip-optional-pointer": true
+                  },
+                  "rawObjectName": {
+                    "description": "If there is a mapping for this object, this is the name used by the SaaS provider API.",
+                    "type": "string",
+                    "x-go-type-skip-optional-pointer": true
+                  },
+                  "fields": {
+                    "type": "object",
+                    "description": "A key-value map of field names to values. This will only contain unmapped fields.",
+                    "additionalProperties": true,
+                    "x-go-type-skip-optional-pointer": true
+                  },
+                  "mappedFields": {
+                    "type": "object",
+                    "description": "A key-value map of mapped field names to values.",
+                    "additionalProperties": true,
+                    "x-go-type-skip-optional-pointer": true
+                  },
+                  "raw": {
+                    "type": "object",
+                    "description": "The raw data of the record, exactly as it is returned by the SaaS API.",
+                    "additionalProperties": true,
+                    "x-go-type-skip-optional-pointer": true
+                  }
+                }
+              },
+              "subscribeEventType": {
+                "description": "The type of event that triggered the message, this is normalized across all providers.",
+                "type": "string",
+                "enum": [
+                  "create",
+                  "update",
+                  "associationUpdate",
+                  "delete",
+                  "other"
+                ],
+                "x-enumNames": [
+                  "CreateEventType",
+                  "UpdateEventType",
+                  "UpdateAssociationEventType",
+                  "DeleteEventType",
+                  "OtherEventType"
+                ]
+              },
+              "providerEventType": {
+                "description": "The type of event that triggered the message, as defined by the SaaS provider.",
+                "type": "string"
+              },
+              "id": {
+                "description": "The ID of the record. this field will be populated in case of delete event.",
+                "type": "string"
+              },
+              "fieldsUpdated": {
+                "description": "A list of field names that were updated.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "error": {
+            "title": "Batch Read Error",
+            "type": "object",
+            "description": "Why records could not be fetched. On an entry in results it applies to that record. At the top level of the response it applies to the whole batch, and the entries in results have no error of their own.",
+            "required": [
+              "errorType",
+              "message",
+              "rawError"
+            ],
+            "properties": {
+              "errorType": {
+                "type": "string",
+                "description": "Ampersand's classification of the error.",
+                "enum": [
+                  "INVALID_CREDENTIAL",
+                  "RATE_LIMITED",
+                  "PROVIDER_ERROR"
+                ],
+                "example": "PROVIDER_ERROR"
+              },
+              "message": {
+                "type": "string",
+                "description": "Ampersand's explanation of the error.",
+                "example": "the provider returned an error for this record"
+              },
+              "rawError": {
+                "type": "string",
+                "description": "The text of the underlying error, such as the provider's HTTP status and response body.",
+                "example": "HTTP status 500: server error: {\"message\":\"internal error\"}"
+              }
+            }
+          }
+        }
+      },
+      "BatchReadError": {
+        "title": "Batch Read Error",
+        "type": "object",
+        "description": "Why records could not be fetched. On an entry in results it applies to that record. At the top level of the response it applies to the whole batch, and the entries in results have no error of their own.",
+        "required": [
+          "errorType",
+          "message",
+          "rawError"
+        ],
+        "properties": {
+          "errorType": {
+            "type": "string",
+            "description": "Ampersand's classification of the error.",
+            "enum": [
+              "INVALID_CREDENTIAL",
+              "RATE_LIMITED",
+              "PROVIDER_ERROR"
+            ],
+            "example": "PROVIDER_ERROR"
+          },
+          "message": {
+            "type": "string",
+            "description": "Ampersand's explanation of the error.",
+            "example": "the provider returned an error for this record"
+          },
+          "rawError": {
+            "type": "string",
+            "description": "The text of the underlying error, such as the provider's HTTP status and response body.",
+            "example": "HTTP status 500: server error: {\"message\":\"internal error\"}"
           }
         }
       },
