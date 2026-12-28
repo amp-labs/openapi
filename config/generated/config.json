@@ -211,16 +211,74 @@
                                 "type": "string",
                                 "description": "The comparison operator.",
                                 "enum": [
-                                  "eq"
+                                  "eq",
+                                  "in"
                                 ],
                                 "example": "eq"
                               },
                               "value": {
                                 "title": "Read Filter Value",
-                                "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "type": "number",
+                                    "format": "double"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                ],
                                 "example": "active"
                               }
-                            }
+                            },
+                            "allOf": [
+                              {
+                                "oneOf": [
+                                  {
+                                    "properties": {
+                                      "operator": {
+                                        "enum": [
+                                          "eq"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "operator"
+                                    ]
+                                  },
+                                  {
+                                    "properties": {
+                                      "operator": {
+                                        "enum": [
+                                          "in"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "operator"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         },
                         "rawFilter": {
@@ -267,16 +325,74 @@
                             "type": "string",
                             "description": "The comparison operator.",
                             "enum": [
-                              "eq"
+                              "eq",
+                              "in"
                             ],
                             "example": "eq"
                           },
                           "value": {
                             "title": "Read Filter Value",
-                            "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                            "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            ],
                             "example": "active"
                           }
-                        }
+                        },
+                        "allOf": [
+                          {
+                            "oneOf": [
+                              {
+                                "properties": {
+                                  "operator": {
+                                    "enum": [
+                                      "eq"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "operator"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "operator": {
+                                    "enum": [
+                                      "in"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "operator"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     },
                     "rawFilter": {
@@ -683,16 +799,74 @@
                             "type": "string",
                             "description": "The comparison operator.",
                             "enum": [
-                              "eq"
+                              "eq",
+                              "in"
                             ],
                             "example": "eq"
                           },
                           "value": {
                             "title": "Read Filter Value",
-                            "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                            "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            ],
                             "example": "active"
                           }
-                        }
+                        },
+                        "allOf": [
+                          {
+                            "oneOf": [
+                              {
+                                "properties": {
+                                  "operator": {
+                                    "enum": [
+                                      "eq"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "operator"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "operator": {
+                                    "enum": [
+                                      "in"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "operator"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     },
                     "rawFilter": {
@@ -739,16 +913,74 @@
                         "type": "string",
                         "description": "The comparison operator.",
                         "enum": [
-                          "eq"
+                          "eq",
+                          "in"
                         ],
                         "example": "eq"
                       },
                       "value": {
                         "title": "Read Filter Value",
-                        "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                        "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "number",
+                            "format": "double"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
                         "example": "active"
                       }
-                    }
+                    },
+                    "allOf": [
+                      {
+                        "oneOf": [
+                          {
+                            "properties": {
+                              "operator": {
+                                "enum": [
+                                  "eq"
+                                ]
+                              },
+                              "value": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "operator"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "operator": {
+                                "enum": [
+                                  "in"
+                                ]
+                              },
+                              "value": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "operator"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
                   }
                 },
                 "rawFilter": {
@@ -960,16 +1192,74 @@
                       "type": "string",
                       "description": "The comparison operator.",
                       "enum": [
-                        "eq"
+                        "eq",
+                        "in"
                       ],
                       "example": "eq"
                     },
                     "value": {
                       "title": "Read Filter Value",
-                      "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                      "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "number",
+                          "format": "double"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ],
                       "example": "active"
                     }
-                  }
+                  },
+                  "allOf": [
+                    {
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "operator": {
+                              "enum": [
+                                "eq"
+                              ]
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "operator"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "operator": {
+                              "enum": [
+                                "in"
+                              ]
+                            },
+                            "value": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "operator"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               "rawFilter": {
@@ -1016,16 +1306,74 @@
                   "type": "string",
                   "description": "The comparison operator.",
                   "enum": [
-                    "eq"
+                    "eq",
+                    "in"
                   ],
                   "example": "eq"
                 },
                 "value": {
                   "title": "Read Filter Value",
-                  "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                  "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number",
+                      "format": "double"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
                   "example": "active"
                 }
-              }
+              },
+              "allOf": [
+                {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "operator": {
+                          "enum": [
+                            "eq"
+                          ]
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "operator"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "operator": {
+                          "enum": [
+                            "in"
+                          ]
+                        },
+                        "value": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "operator"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           },
           "rawFilter": {
@@ -2156,16 +2504,74 @@
                                     "type": "string",
                                     "description": "The comparison operator.",
                                     "enum": [
-                                      "eq"
+                                      "eq",
+                                      "in"
                                     ],
                                     "example": "eq"
                                   },
                                   "value": {
                                     "title": "Read Filter Value",
-                                    "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                    "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "type": "number",
+                                        "format": "double"
+                                      },
+                                      {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    ],
                                     "example": "active"
                                   }
-                                }
+                                },
+                                "allOf": [
+                                  {
+                                    "oneOf": [
+                                      {
+                                        "properties": {
+                                          "operator": {
+                                            "enum": [
+                                              "eq"
+                                            ]
+                                          },
+                                          "value": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "operator"
+                                        ]
+                                      },
+                                      {
+                                        "properties": {
+                                          "operator": {
+                                            "enum": [
+                                              "in"
+                                            ]
+                                          },
+                                          "value": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "operator"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             },
                             "rawFilter": {
@@ -2212,16 +2618,74 @@
                                 "type": "string",
                                 "description": "The comparison operator.",
                                 "enum": [
-                                  "eq"
+                                  "eq",
+                                  "in"
                                 ],
                                 "example": "eq"
                               },
                               "value": {
                                 "title": "Read Filter Value",
-                                "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "type": "number",
+                                    "format": "double"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                ],
                                 "example": "active"
                               }
-                            }
+                            },
+                            "allOf": [
+                              {
+                                "oneOf": [
+                                  {
+                                    "properties": {
+                                      "operator": {
+                                        "enum": [
+                                          "eq"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "operator"
+                                    ]
+                                  },
+                                  {
+                                    "properties": {
+                                      "operator": {
+                                        "enum": [
+                                          "in"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "operator"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         },
                         "rawFilter": {
@@ -2628,16 +3092,74 @@
                                         "type": "string",
                                         "description": "The comparison operator.",
                                         "enum": [
-                                          "eq"
+                                          "eq",
+                                          "in"
                                         ],
                                         "example": "eq"
                                       },
                                       "value": {
                                         "title": "Read Filter Value",
-                                        "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                        "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                        "oneOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "type": "number",
+                                            "format": "double"
+                                          },
+                                          {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        ],
                                         "example": "active"
                                       }
-                                    }
+                                    },
+                                    "allOf": [
+                                      {
+                                        "oneOf": [
+                                          {
+                                            "properties": {
+                                              "operator": {
+                                                "enum": [
+                                                  "eq"
+                                                ]
+                                              },
+                                              "value": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "operator"
+                                            ]
+                                          },
+                                          {
+                                            "properties": {
+                                              "operator": {
+                                                "enum": [
+                                                  "in"
+                                                ]
+                                              },
+                                              "value": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            },
+                                            "required": [
+                                              "operator"
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 },
                                 "rawFilter": {
@@ -2684,16 +3206,74 @@
                                     "type": "string",
                                     "description": "The comparison operator.",
                                     "enum": [
-                                      "eq"
+                                      "eq",
+                                      "in"
                                     ],
                                     "example": "eq"
                                   },
                                   "value": {
                                     "title": "Read Filter Value",
-                                    "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                    "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "type": "number",
+                                        "format": "double"
+                                      },
+                                      {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    ],
                                     "example": "active"
                                   }
-                                }
+                                },
+                                "allOf": [
+                                  {
+                                    "oneOf": [
+                                      {
+                                        "properties": {
+                                          "operator": {
+                                            "enum": [
+                                              "eq"
+                                            ]
+                                          },
+                                          "value": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "operator"
+                                        ]
+                                      },
+                                      {
+                                        "properties": {
+                                          "operator": {
+                                            "enum": [
+                                              "in"
+                                            ]
+                                          },
+                                          "value": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "operator"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             },
                             "rawFilter": {
@@ -2915,16 +3495,74 @@
                                             "type": "string",
                                             "description": "The comparison operator.",
                                             "enum": [
-                                              "eq"
+                                              "eq",
+                                              "in"
                                             ],
                                             "example": "eq"
                                           },
                                           "value": {
                                             "title": "Read Filter Value",
-                                            "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                            "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                            "oneOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "type": "boolean"
+                                              },
+                                              {
+                                                "type": "number",
+                                                "format": "double"
+                                              },
+                                              {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            ],
                                             "example": "active"
                                           }
-                                        }
+                                        },
+                                        "allOf": [
+                                          {
+                                            "oneOf": [
+                                              {
+                                                "properties": {
+                                                  "operator": {
+                                                    "enum": [
+                                                      "eq"
+                                                    ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "operator"
+                                                ]
+                                              },
+                                              {
+                                                "properties": {
+                                                  "operator": {
+                                                    "enum": [
+                                                      "in"
+                                                    ]
+                                                  },
+                                                  "value": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                },
+                                                "required": [
+                                                  "operator"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
                                       }
                                     },
                                     "rawFilter": {
@@ -2971,16 +3609,74 @@
                                         "type": "string",
                                         "description": "The comparison operator.",
                                         "enum": [
-                                          "eq"
+                                          "eq",
+                                          "in"
                                         ],
                                         "example": "eq"
                                       },
                                       "value": {
                                         "title": "Read Filter Value",
-                                        "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                        "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                        "oneOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "boolean"
+                                          },
+                                          {
+                                            "type": "number",
+                                            "format": "double"
+                                          },
+                                          {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        ],
                                         "example": "active"
                                       }
-                                    }
+                                    },
+                                    "allOf": [
+                                      {
+                                        "oneOf": [
+                                          {
+                                            "properties": {
+                                              "operator": {
+                                                "enum": [
+                                                  "eq"
+                                                ]
+                                              },
+                                              "value": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "operator"
+                                            ]
+                                          },
+                                          {
+                                            "properties": {
+                                              "operator": {
+                                                "enum": [
+                                                  "in"
+                                                ]
+                                              },
+                                              "value": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            },
+                                            "required": [
+                                              "operator"
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
                                   }
                                 },
                                 "rawFilter": {
@@ -3914,16 +4610,74 @@
                                 "type": "string",
                                 "description": "The comparison operator.",
                                 "enum": [
-                                  "eq"
+                                  "eq",
+                                  "in"
                                 ],
                                 "example": "eq"
                               },
                               "value": {
                                 "title": "Read Filter Value",
-                                "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "type": "number",
+                                    "format": "double"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                ],
                                 "example": "active"
                               }
-                            }
+                            },
+                            "allOf": [
+                              {
+                                "oneOf": [
+                                  {
+                                    "properties": {
+                                      "operator": {
+                                        "enum": [
+                                          "eq"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "operator"
+                                    ]
+                                  },
+                                  {
+                                    "properties": {
+                                      "operator": {
+                                        "enum": [
+                                          "in"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "operator"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         },
                         "rawFilter": {
@@ -3970,16 +4724,74 @@
                             "type": "string",
                             "description": "The comparison operator.",
                             "enum": [
-                              "eq"
+                              "eq",
+                              "in"
                             ],
                             "example": "eq"
                           },
                           "value": {
                             "title": "Read Filter Value",
-                            "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                            "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "number",
+                                "format": "double"
+                              },
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            ],
                             "example": "active"
                           }
-                        }
+                        },
+                        "allOf": [
+                          {
+                            "oneOf": [
+                              {
+                                "properties": {
+                                  "operator": {
+                                    "enum": [
+                                      "eq"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "operator"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "operator": {
+                                    "enum": [
+                                      "in"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "operator"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       }
                     },
                     "rawFilter": {
@@ -4201,16 +5013,74 @@
                                     "type": "string",
                                     "description": "The comparison operator.",
                                     "enum": [
-                                      "eq"
+                                      "eq",
+                                      "in"
                                     ],
                                     "example": "eq"
                                   },
                                   "value": {
                                     "title": "Read Filter Value",
-                                    "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                    "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "type": "number",
+                                        "format": "double"
+                                      },
+                                      {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    ],
                                     "example": "active"
                                   }
-                                }
+                                },
+                                "allOf": [
+                                  {
+                                    "oneOf": [
+                                      {
+                                        "properties": {
+                                          "operator": {
+                                            "enum": [
+                                              "eq"
+                                            ]
+                                          },
+                                          "value": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "operator"
+                                        ]
+                                      },
+                                      {
+                                        "properties": {
+                                          "operator": {
+                                            "enum": [
+                                              "in"
+                                            ]
+                                          },
+                                          "value": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "operator"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             },
                             "rawFilter": {
@@ -4257,16 +5127,74 @@
                                 "type": "string",
                                 "description": "The comparison operator.",
                                 "enum": [
-                                  "eq"
+                                  "eq",
+                                  "in"
                                 ],
                                 "example": "eq"
                               },
                               "value": {
                                 "title": "Read Filter Value",
-                                "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "type": "number",
+                                    "format": "double"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                ],
                                 "example": "active"
                               }
-                            }
+                            },
+                            "allOf": [
+                              {
+                                "oneOf": [
+                                  {
+                                    "properties": {
+                                      "operator": {
+                                        "enum": [
+                                          "eq"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "operator"
+                                    ]
+                                  },
+                                  {
+                                    "properties": {
+                                      "operator": {
+                                        "enum": [
+                                          "in"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "operator"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         },
                         "rawFilter": {
@@ -4493,16 +5421,74 @@
                           "type": "string",
                           "description": "The comparison operator.",
                           "enum": [
-                            "eq"
+                            "eq",
+                            "in"
                           ],
                           "example": "eq"
                         },
                         "value": {
                           "title": "Read Filter Value",
-                          "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                          "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "number",
+                              "format": "double"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ],
                           "example": "active"
                         }
-                      }
+                      },
+                      "allOf": [
+                        {
+                          "oneOf": [
+                            {
+                              "properties": {
+                                "operator": {
+                                  "enum": [
+                                    "eq"
+                                  ]
+                                },
+                                "value": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "operator"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "operator": {
+                                  "enum": [
+                                    "in"
+                                  ]
+                                },
+                                "value": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "operator"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
                     }
                   },
                   "rawFilter": {
@@ -4549,16 +5535,74 @@
                       "type": "string",
                       "description": "The comparison operator.",
                       "enum": [
-                        "eq"
+                        "eq",
+                        "in"
                       ],
                       "example": "eq"
                     },
                     "value": {
                       "title": "Read Filter Value",
-                      "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                      "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "number",
+                          "format": "double"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ],
                       "example": "active"
                     }
-                  }
+                  },
+                  "allOf": [
+                    {
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "operator": {
+                              "enum": [
+                                "eq"
+                              ]
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "operator"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "operator": {
+                              "enum": [
+                                "in"
+                              ]
+                            },
+                            "value": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "operator"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               "rawFilter": {
@@ -5816,16 +6860,74 @@
                                     "type": "string",
                                     "description": "The comparison operator.",
                                     "enum": [
-                                      "eq"
+                                      "eq",
+                                      "in"
                                     ],
                                     "example": "eq"
                                   },
                                   "value": {
                                     "title": "Read Filter Value",
-                                    "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                    "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "boolean"
+                                      },
+                                      {
+                                        "type": "number",
+                                        "format": "double"
+                                      },
+                                      {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    ],
                                     "example": "active"
                                   }
-                                }
+                                },
+                                "allOf": [
+                                  {
+                                    "oneOf": [
+                                      {
+                                        "properties": {
+                                          "operator": {
+                                            "enum": [
+                                              "eq"
+                                            ]
+                                          },
+                                          "value": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "operator"
+                                        ]
+                                      },
+                                      {
+                                        "properties": {
+                                          "operator": {
+                                            "enum": [
+                                              "in"
+                                            ]
+                                          },
+                                          "value": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "operator"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             },
                             "rawFilter": {
@@ -5872,16 +6974,74 @@
                                 "type": "string",
                                 "description": "The comparison operator.",
                                 "enum": [
-                                  "eq"
+                                  "eq",
+                                  "in"
                                 ],
                                 "example": "eq"
                               },
                               "value": {
                                 "title": "Read Filter Value",
-                                "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                                "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "type": "number",
+                                    "format": "double"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                ],
                                 "example": "active"
                               }
-                            }
+                            },
+                            "allOf": [
+                              {
+                                "oneOf": [
+                                  {
+                                    "properties": {
+                                      "operator": {
+                                        "enum": [
+                                          "eq"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "operator"
+                                    ]
+                                  },
+                                  {
+                                    "properties": {
+                                      "operator": {
+                                        "enum": [
+                                          "in"
+                                        ]
+                                      },
+                                      "value": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "operator"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         },
                         "rawFilter": {
@@ -6337,16 +7497,74 @@
                   "type": "string",
                   "description": "The comparison operator.",
                   "enum": [
-                    "eq"
+                    "eq",
+                    "in"
                   ],
                   "example": "eq"
                 },
                 "value": {
                   "title": "Read Filter Value",
-                  "description": "The value to filter on. Allowed types are string, boolean, and number.",
+                  "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number",
+                      "format": "double"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
                   "example": "active"
                 }
-              }
+              },
+              "allOf": [
+                {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "operator": {
+                          "enum": [
+                            "eq"
+                          ]
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "operator"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "operator": {
+                          "enum": [
+                            "in"
+                          ]
+                        },
+                        "value": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "operator"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           },
           "rawFilter": {
@@ -6412,20 +7630,96 @@
             "type": "string",
             "description": "The comparison operator.",
             "enum": [
-              "eq"
+              "eq",
+              "in"
             ],
             "example": "eq"
           },
           "value": {
             "title": "Read Filter Value",
-            "description": "The value to filter on. Allowed types are string, boolean, and number.",
+            "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number",
+                "format": "double"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
             "example": "active"
           }
-        }
+        },
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "properties": {
+                  "operator": {
+                    "enum": [
+                      "eq"
+                    ]
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "operator"
+                ]
+              },
+              {
+                "properties": {
+                  "operator": {
+                    "enum": [
+                      "in"
+                    ]
+                  },
+                  "value": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "operator"
+                ]
+              }
+            ]
+          }
+        ]
       },
       "ReadFilterValue": {
         "title": "Read Filter Value",
-        "description": "The value to filter on. Allowed types are string, boolean, and number.",
+        "description": "The value to filter on. Use a string, boolean, or number for the 'eq' operator. Use an array of strings for the 'in' operator.",
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "number",
+            "format": "double"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ],
         "example": "active"
       },
       "RawFilter": {
