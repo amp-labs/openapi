@@ -17,7 +17,8 @@ jobs:
     steps:
       - name: Dispatch to amp-common
         run: |
-          curl -L \
+          # Without --fail-with-body, curl exits 0 when GitHub refuses the request.
+          curl -L --fail-with-body \
             -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${{ secrets.AMPERSAND_OPS_PAT }}" \
