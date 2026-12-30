@@ -5193,6 +5193,284 @@ paths:
               schema:
                 $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
 
+  /projects/{projectIdOrName}/jwks-endpoints:
+    post:
+      summary: Create a new JWKS endpoint
+      description: |
+        Lets Ampersand verify the JWTs that your identity provider (such as Clerk, Auth0 or Okta) signs, with the
+        keys it publishes. Ampersand accepts a JWT if its `iss` is the endpoint's `issuer`, its `aud` contains the
+        endpoint's `audience`, and it is signed with a key from the key set at `jwksUrl`. New keys in the key set
+        are picked up automatically.
+
+        Ampersand fetches the key set once before it creates the endpoint, and returns an error if that fails or
+        if the key set has no key it can use.
+      operationId: createJWKSEndpoint
+      tags: ["JWKS Endpoint"]
+      parameters:
+        - name: projectIdOrName
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Ampersand Project ID or name.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateJWKSEndpointRequest'
+      responses:
+        '201':
+          description: JWKS endpoint created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JWKSEndpoint'
+              examples:
+                example1:
+                  summary: Created JWKS endpoint
+                  value:
+                    id: "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+                    projectId: "123e4567-e89b-12d3-a456-426614174000"
+                    label: "Clerk production"
+                    issuer: "https://clerk.example.com"
+                    audience: "https://api.withampersand.com"
+                    jwksUrl: "https://clerk.example.com/.well-known/jwks.json"
+                    active: true
+                    createTime: "2024-01-15T10:30:00Z"
+                    updateTime: "2024-01-15T10:30:00Z"
+        '400':
+          description: Bad request - a value is invalid, or the key set could not be fetched or used
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+              examples:
+                fetchFailed:
+                  summary: The key set could not be fetched
+                  value:
+                    type: "https://httpstatuses.com/400"
+                    title: "Bad Request"
+                    status: 400
+                    detail: "Invalid JWKS URL: could not fetch the key set: the server answered with status 404"
+        '404':
+          description: Project not found
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+        '409':
+          description: The project already has a JWKS endpoint with this issuer and audience
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+        '422':
+          description: Unprocessable entity - a required field is missing
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+    get:
+      summary: List JWKS endpoints
+      description: Retrieves all JWKS endpoints for the specified project, with optional filtering for active endpoints only.
+      operationId: listJWKSEndpoints
+      tags: ["JWKS Endpoint"]
+      parameters:
+        - name: projectIdOrName
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Ampersand Project ID or name.
+        - name: active
+          in: query
+          description: Filter to only return active JWKS endpoints
+          required: false
+          schema:
+            type: boolean
+            default: false
+          example: true
+      responses:
+        '200':
+          description: List of JWKS endpoints retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/JWKSEndpoint'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+  /projects/{projectIdOrName}/jwks-endpoints/{endpointId}:
+    get:
+      summary: Get a specific JWKS endpoint
+      description: Retrieves a specific JWKS endpoint by its ID within the specified project.
+      operationId: getJWKSEndpoint
+      tags: ["JWKS Endpoint"]
+      parameters:
+        - name: projectIdOrName
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Ampersand Project ID or name.
+        - name: endpointId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The JWKS endpoint ID.
+      responses:
+        '200':
+          description: JWKS endpoint retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JWKSEndpoint'
+        '400':
+          description: Bad request - invalid endpoint ID
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+        '404':
+          description: JWKS endpoint not found
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+    patch:
+      summary: Update a JWKS endpoint
+      description: |
+        Updates specific fields of a JWKS endpoint using field masks. Supports updating `active`, `label` and
+        `jwksUrl`. Ampersand fetches the key set at a new `jwksUrl` before it saves the change. The issuer and
+        audience can't be changed: create a new endpoint instead.
+
+        After you deactivate an endpoint, it can take up to 10 minutes for Ampersand to stop accepting its JWTs.
+      operationId: updateJWKSEndpoint
+      tags: ["JWKS Endpoint"]
+      parameters:
+        - name: projectIdOrName
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Ampersand Project ID or name.
+        - name: endpointId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The JWKS endpoint ID.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchJWKSEndpointRequest'
+            examples:
+              deactivateEndpoint:
+                summary: Deactivate a JWKS endpoint
+                value:
+                  updateMask: ["active"]
+                  jwksEndpoint:
+                    active: false
+              changeURL:
+                summary: Change the URL of the key set
+                value:
+                  updateMask: ["jwksUrl"]
+                  jwksEndpoint:
+                    jwksUrl: "https://clerk.example.com/.well-known/jwks.json"
+      responses:
+        '200':
+          description: JWKS endpoint updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JWKSEndpoint'
+        '400':
+          description: Bad request - invalid update mask or value, or the key set could not be fetched or used
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+        '404':
+          description: JWKS endpoint not found
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+        '422':
+          description: Unprocessable entity - value not found for mask
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+    delete:
+      summary: Delete a JWKS endpoint
+      description: |
+        Permanently deletes a JWKS endpoint from the specified project. It can take up to 10 minutes for Ampersand
+        to stop accepting its JWTs.
+      operationId: deleteJWKSEndpoint
+      tags: ["JWKS Endpoint"]
+      parameters:
+        - name: projectIdOrName
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Ampersand Project ID or name.
+        - name: endpointId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The JWKS endpoint ID.
+      responses:
+        '204':
+          description: JWKS endpoint deleted successfully (no content)
+        '400':
+          description: Bad request - invalid endpoint ID
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+        '404':
+          description: JWKS endpoint not found
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+
   /claimed-domains:
     get:
       operationId: checkClaimedDomain
@@ -7194,6 +7472,120 @@ components:
           example:
             active: false
             label: "updated-key-name"
+    CreateJWKSEndpointRequest:
+      type: object
+      required:
+        - label
+        - issuer
+        - audience
+        - jwksUrl
+      properties:
+        label:
+          type: string
+          description: Human-readable label for the JWKS endpoint
+          example: "Clerk production"
+        issuer:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: The `iss` claim of your identity provider's JWTs. It must match exactly, including any trailing slash.
+          example: "https://clerk.example.com"
+        audience:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          description: A value that the JWT's `aud` claim must contain. Use one that only the JWTs meant for Ampersand have.
+          example: "https://api.withampersand.com"
+        jwksUrl:
+          type: string
+          format: uri
+          description: The HTTPS URL of your identity provider's key set. Redirects are not followed.
+          example: "https://clerk.example.com/.well-known/jwks.json"
+    JWKSEndpoint:
+      type: object
+      required:
+        - id
+        - projectId
+        - label
+        - issuer
+        - audience
+        - jwksUrl
+        - active
+        - createTime
+        - updateTime
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the JWKS endpoint
+          example: "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+        projectId:
+          type: string
+          format: uuid
+          description: The project this JWKS endpoint belongs to
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        label:
+          type: string
+          description: Human-readable label for the JWKS endpoint
+          example: "Clerk production"
+        issuer:
+          type: string
+          description: The `iss` claim of your identity provider's JWTs. It must match exactly, including any trailing slash.
+          example: "https://clerk.example.com"
+        audience:
+          type: string
+          description: A value that the JWT's `aud` claim must contain. Use one that only the JWTs meant for Ampersand have.
+          example: "https://api.withampersand.com"
+        jwksUrl:
+          type: string
+          format: uri
+          description: The HTTPS URL of your identity provider's key set. Redirects are not followed.
+          example: "https://clerk.example.com/.well-known/jwks.json"
+        active:
+          type: boolean
+          description: Whether JWTs are currently verified with this JWKS endpoint
+          example: true
+        createTime:
+          type: string
+          format: date-time
+          description: Timestamp when the JWKS endpoint was created
+          example: "2024-01-15T10:30:00Z"
+        updateTime:
+          type: string
+          format: date-time
+          description: Timestamp when the JWKS endpoint was last updated
+          example: "2024-01-15T10:30:00Z"
+    PatchJWKSEndpointRequest:
+      type: object
+      required:
+        - updateMask
+        - jwksEndpoint
+      properties:
+        updateMask:
+          type: array
+          description: List of field paths to update
+          items:
+            type: string
+            enum: ["active", "label", "jwksUrl"]
+          minItems: 1
+          example: ["label"]
+        jwksEndpoint:
+          type: object
+          description: Object containing the fields to update with their new values
+          additionalProperties: true
+          properties:
+            active:
+              type: boolean
+              description: New active status for the JWKS endpoint
+            label:
+              type: string
+              description: New label for the JWKS endpoint
+            jwksUrl:
+              type: string
+              format: uri
+              description: New HTTPS URL of the key set
+          example:
+            label: "Clerk production"
 
     # Metadata schemas matching Go structs in shared/common/metadata.go
     UpsertMetadataRequest:
