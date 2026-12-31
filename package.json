@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "@apidevtools/json-schema-ref-parser": "^16.1.9",
-    "@apidevtools/swagger-parser": "^13.1.0"
+    "@apidevtools/json-schema-ref-parser": "^16.1.11",
+    "@apidevtools/swagger-parser": "^13.1.1"
   },
   "devDependencies": {
     "@redocly/openapi-core": "^2.99.0",
