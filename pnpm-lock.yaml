@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@apidevtools/json-schema-ref-parser':
-        specifier: ^16.1.9
-        version: 16.1.9(@types/json-schema@7.0.15)
+        specifier: ^16.1.11
+        version: 16.1.11(@types/json-schema@7.0.15)
       '@apidevtools/swagger-parser':
-        specifier: ^13.1.0
-        version: 13.1.0(openapi-types@12.1.3)
+        specifier: ^13.1.1
+        version: 13.1.1(openapi-types@12.1.3)
     devDependencies:
       '@redocly/openapi-core':
         specifier: ^2.99.0
@@ -30,8 +30,8 @@ importers:
 
 packages:
 
-  '@apidevtools/json-schema-ref-parser@16.1.9':
-    resolution: {integrity: sha512-C+MRFb0b7k140L2oOHA1Ki2BZM8c97ka8dzG3IQdTgmWMkg+NPDAWIrIwmKABJx9p+8MnkU2qliDHKxwo9fu0w==}
+  '@apidevtools/json-schema-ref-parser@16.1.11':
+    resolution: {integrity: sha512-h23UPRdxUDlverNsE1hyX9dC5wJQjzDoakPp9FwOwDl/ys2FI//+vnlQMReYOCtH5Lw00WtVB20iw11LP80ylQ==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
       '@types/json-schema': ^7.0.15
@@ -43,8 +43,8 @@ packages:
   '@apidevtools/swagger-methods@3.0.2':
     resolution: {integrity: sha512-QAkD5kK2b1WfjDS/UQn/qQkbwF31uqRjPTrsCs5ZG9BQGAkjwvqGFjjPqAuzac/IYzpPtRzjCP1WrTuAIjMrXg==}
 
-  '@apidevtools/swagger-parser@13.1.0':
-    resolution: {integrity: sha512-dkCuqCWh5U7u0aurmmc/qvel2KeKDxHTwVtUdYonndIpD7mXV6AVaWNdvaja2HAy628z7FT/Qdz8sCgzwhgwKg==}
+  '@apidevtools/swagger-parser@13.1.1':
+    resolution: {integrity: sha512-vWW/qRUAlf88eTbinhAuQhxoI0oNlcDCJVL+I/nnbFBiYj3TS2M3EIjhtCyl1qCeALhnLj2LwZ0iGmp6sOfH/g==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
       openapi-types: '>=7'
@@ -288,7 +288,7 @@ packages:
 
 snapshots:
 
-  '@apidevtools/json-schema-ref-parser@16.1.9(@types/json-schema@7.0.15)':
+  '@apidevtools/json-schema-ref-parser@16.1.11(@types/json-schema@7.0.15)':
     dependencies:
       '@types/json-schema': 7.0.15
       js-yaml: 5.6.0
@@ -297,9 +297,9 @@ snapshots:
 
   '@apidevtools/swagger-methods@3.0.2': {}
 
-  '@apidevtools/swagger-parser@13.1.0(openapi-types@12.1.3)':
+  '@apidevtools/swagger-parser@13.1.1(openapi-types@12.1.3)':
     dependencies:
-      '@apidevtools/json-schema-ref-parser': 16.1.9(@types/json-schema@7.0.15)
+      '@apidevtools/json-schema-ref-parser': 16.1.11(@types/json-schema@7.0.15)
       '@apidevtools/openapi-schemas': 2.1.0
       '@apidevtools/swagger-methods': 3.0.2
       '@types/json-schema': 7.0.15
