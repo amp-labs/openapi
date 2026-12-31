@@ -409,6 +409,131 @@ paths:
               schema:
                 $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
       x-codegen-request-body-name: projectUpdate
+  /projects/{projectIdOrName}/ip-addresses:
+    get:
+      x-speakeasy-ignore: true
+      summary: Get the IP addresses of a project
+      description: |
+        Returns the IP addresses that the project accepts **Server or CLI** API keys from. If the list is empty,
+        they work from any address.
+
+        Only a signed-in user who is a project editor, a project owner or an organization owner can call this
+        endpoint. API keys and JWTs that you sign are refused.
+      operationId: getProjectIpAddresses
+      tags: ["Project"]
+      security: # Only bearer auth works for this endpoint
+        - Bearer: []
+      parameters:
+        - name: projectIdOrName
+          in: path
+          required: true
+          description: The Ampersand project ID or project name.
+          schema:
+            type: string
+          example: my-project
+      responses:
+        200:
+          description: The project's list of IP addresses.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectIpAddresses"
+              examples:
+                restricted:
+                  summary: Server or CLI API keys only work from two addresses
+                  value:
+                    ipAddresses:
+                      - 203.0.113.7
+                      - 198.51.100.24
+                notRestricted:
+                  summary: Server or CLI API keys work from any address
+                  value:
+                    ipAddresses: []
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
+    put:
+      x-speakeasy-ignore: true
+      summary: Set the IP addresses of a project
+      description: |
+        Replaces the list of IP addresses that the project accepts **Server or CLI** API keys from. Send every
+        address that should be on the list, because addresses that you leave out are removed. Send an empty list to
+        let the keys work from any address again. A change takes up to a minute to apply.
+
+        Only a signed-in user who is a project editor, a project owner or an organization owner can call this
+        endpoint. API keys and JWTs that you sign are refused.
+      operationId: setProjectIpAddresses
+      tags: ["Project"]
+      security: # Only bearer auth works for this endpoint
+        - Bearer: []
+      parameters:
+        - name: projectIdOrName
+          in: path
+          required: true
+          description: The Ampersand project ID or project name.
+          schema:
+            type: string
+          example: my-project
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectIpAddresses"
+            examples:
+              restrict:
+                summary: Only accept Server or CLI API keys from two addresses
+                value:
+                  ipAddresses:
+                    - 203.0.113.7
+                    - 198.51.100.24
+              allowAny:
+                summary: Accept Server or CLI API keys from any address
+                value:
+                  ipAddresses: []
+        required: true
+      responses:
+        200:
+          description: The list as it was saved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectIpAddresses"
+              example:
+                ipAddresses:
+                  - 203.0.113.7
+                  - 198.51.100.24
+        400:
+          description: At least one entry is not an exact IPv4 or IPv6 address. Nothing was saved.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/InputValidationProblem"
+              example:
+                type: about:blank
+                title: Bad Request
+                status: 400
+                detail: Invalid IP address
+                issues:
+                  - type: about:blank
+                    detail: "IpAddresses[1] is not an IPv4 or IPv6 address"
+                    remedy: Send one exact address, without spaces, a port or a range
+                    in: body
+                    name: "ipAddresses[1]"
+        422:
+          description: The request body has no `ipAddresses` list. Nothing was saved.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/InputValidationProblem"
+        default:
+          description: Error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "../problem/problem.yaml#/components/schemas/ApiProblem"
   /projects/{projectIdOrName}/provider-apps:
     get:
       summary: List provider apps
@@ -5844,6 +5969,24 @@ components:
                 value:
                   type: boolean
                   description: True if Andi is available for this project.
+    ProjectIpAddresses:
+      title: Project IP Addresses
+      required:
+        - ipAddresses
+      type: object
+      properties:
+        ipAddresses:
+          type: array
+          items:
+            type: string
+          description: |
+            The IP addresses that the project accepts **Server or CLI** API keys from. If the list is empty, they
+            work from any address. Each entry must be one exact IPv4 or IPv6 address: ranges such as
+            `203.0.113.0/24`, ports and hostnames are refused. Addresses are saved in their standard notation,
+            without duplicates.
+          example:
+            - 203.0.113.7
+            - 198.51.100.24
     ProviderApp:
       title: Provider App
       required:
