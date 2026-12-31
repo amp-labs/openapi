@@ -506,7 +506,7 @@ paths:
                   - 203.0.113.7
                   - 198.51.100.24
         400:
-          description: At least one entry is not an exact IPv4 or IPv6 address. Nothing was saved.
+          description: At least one entry is not an exact, public IPv4 or IPv6 address. Nothing was saved.
           content:
             application/problem+json:
               schema:
@@ -5981,9 +5981,9 @@ components:
             type: string
           description: |
             The IP addresses that the project accepts **Server or CLI** API keys from. If the list is empty, they
-            work from any address. Each entry must be one exact IPv4 or IPv6 address: ranges such as
-            `203.0.113.0/24`, ports and hostnames are refused. Addresses are saved in their standard notation,
-            without duplicates.
+            work from any address. Each entry must be one exact, public IPv4 or IPv6 address: ranges such as
+            `203.0.113.0/24`, private addresses such as `10.0.0.5`, ports and hostnames are refused. Addresses are
+            saved in their standard notation, without duplicates.
           example:
             - 203.0.113.7
             - 198.51.100.24
